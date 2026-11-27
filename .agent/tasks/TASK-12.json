@@ -1,0 +1,39 @@
+{
+  "id": "TASK-12",
+  "title": "Finalize VoxBridge/README.md (Pre-Existing Vakyam vs #BuildHybridAI 2026 Additions, App Check Debug Token Guide, Architecture Diagrams) & 3:00 Demo Video Script verification (Phase D.2)",
+  "category": "documentation",
+  "description": "Write the comprehensive, judge-facing `VoxBridge/README.md` including: (1) Live Firebase Hosting URL & 30-second Quick Evaluator Guide; (2) explicit **Pre-Existing Vakyam Foundation vs. New `#BuildHybridAI 2026` VoxBridge Additions** disclosure table (satisfying Devpost pre-existing code transparency rules); (3) Mermaid Split-Brain 4-Mode Hybrid AI Architecture diagram (`ONLY_ON_DEVICE`, `PREFER_ON_DEVICE`, `PREFER_IN_CLOUD`, `ONLY_IN_CLOUD`); (4) step-by-step **Firebase App Check Debug Token & Chrome 139+ Local Gemini Nano Setup Guide** for judges; (5) Windows `JAVA_HOME` Android build + Web build instructions; and (6) final verification of the `<= 3:00` Demo Video Script (`docs/00-overview/PITCH.md`) and full Android + Web test suites.",
+  "acceptanceCriteria": [
+    "`VoxBridge/README.md` clearly documents the live Firebase Hosting URL, the 4-Mode Firebase AI Logic Hybrid Architecture, and links to `MAP.md` and `docs/`",
+    "`VoxBridge/README.md` contains an explicit side-by-side table distinguishing **Pre-Existing Vakyam Foundation** (MediaPipe eye-gaze tracking, Kalman filter, base dwell keyboard UI) from **New `#BuildHybridAI 2026` VoxBridge Additions** (`FirebaseHybridAIManager.kt`, 4-mode `ONLY_ON_DEVICE`/`PREFER_ON_DEVICE`/`PREFER_IN_CLOUD`/`ONLY_IN_CLOUD` router, Google Maps Grounding, `gemini-3.8-flash-tts`, rear-camera `Scene` 4-tile capture, `FirestoreSyncRepository.kt`, bidirectional Caregiver `YesNoOverlay` sync, and the entire `VoxBridge/web/` Chrome 139+ SLP & Caregiver Workbench)",
+    "`VoxBridge/README.md` includes step-by-step instructions for judges to test with or without Chrome 139+ flags and how to register an App Check debug token if building locally",
+    "All final checks pass: `D:\\Vakyam` untouched, zero `gemini-2.5` or `startChat` in `VoxBridge`, Android `:app:testDebugUnitTest` + `:app:assembleDebug` + `:app:assembleRelease` pass, and Web `tsc --noEmit` + `vitest run` + `vite build` pass"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Write comprehensive judge-facing VoxBridge/README.md",
+      "details": "Update `d:\\Hackathons\\firebasehybridaihackathon_devpost\\VoxBridge\\README.md` with the project pitch, live Firebase Hosting link, Mermaid 4-Mode Split-Brain Hybrid AI diagram, **Pre-Existing Vakyam vs. `#BuildHybridAI 2026` VoxBridge Additions** transparency table, App Check debug token setup guide, Chrome 139+ flags guide, and build/test commands.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Verify <= 3:00 Demo Video Script choreography",
+      "details": "Confirm `docs/00-overview/PITCH.md` / `README.md` includes the exact `<= 3:00` (`2:50-2:55`) video choreography showing split-screen Airplane Mode `ON_DEVICE` (`<140ms`, `$0.00`, `0B PII`) + Online `IN_CLOUD` (Google Maps Grounding + `gemini-3.8-flash-tts`) + live Chrome 139+ Caregiver `YesNoOverlay` sync and `result.response.inferenceSource` HUD in the **first 30 seconds**.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Run final full-repository verification suite",
+      "details": "Verify `git status --short` in `D:\\Vakyam` is empty, grep for `gemini-2.5` and `startChat` returns zero matches in `VoxBridge`, run Android `:app:testDebugUnitTest`, `:app:assembleDebug`, `:app:assembleRelease`, and run Web `npm run typecheck`, `npm test -- --run`, and `npm run build`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-11"
+  ],
+  "estimatedComplexity": "low",
+  "technicalNotes": [
+    "Explicitly disclosing pre-existing code vs new hackathon additions in `README.md` protects Grand Prize eligibility under Devpost rules while highlighting the massive scope of new Firebase AI Logic hybrid engineering."
+  ]
+}

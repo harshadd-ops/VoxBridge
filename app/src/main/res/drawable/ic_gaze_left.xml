@@ -1,0 +1,17 @@
+<!-- An eye looking left: the pupil sits where the patient should look. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="@color/vk_badge" android:pathData="M2,24Q24,-2 46,24Q24,50 2,24Z" />
+    <group>
+        <clip-path android:pathData="M2,24Q24,-2 46,24Q24,50 2,24Z" />
+        <path android:fillColor="@color/vk_badge_ink" android:pathData="M4,24a8,8 0,1 0,16 0a8,8 0,1 0,-16 0z" />
+    </group>
+    <path
+        android:pathData="M2,24Q24,-2 46,24Q24,50 2,24Z"
+        android:strokeColor="@color/vk_badge_ink"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3" />
+</vector>

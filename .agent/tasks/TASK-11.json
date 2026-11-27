@@ -1,0 +1,40 @@
+{
+  "id": "TASK-11",
+  "title": "Deploy VoxBridge/web/ to Firebase Hosting & verify end-to-end Android <-> Chrome 139+ Firestore sync (Phase D.1)",
+  "category": "integration",
+  "description": "Build the production `VoxBridge/web/dist` bundle, deploy Firestore security rules and the Chrome 139+ SLP/Caregiver Workbench to live **Firebase Hosting** via `firebase deploy`, and verify end-to-end cross-platform synchronization (`utterances`, `caregiverPrompts`, `therapyBoards`, `hybridTelemetry`) between the Android communicator (`com.vakyam.app`) and the live Firebase Hosting URL.",
+  "acceptanceCriteria": [
+    "`npm run build` in `VoxBridge/web/` produces a clean production bundle in `VoxBridge/web/dist`",
+    "`firebase deploy --only hosting,firestore:rules` (or `firebase deploy --only hosting`) succeeds and outputs a live `https://<project-id>.web.app` URL",
+    "The live Firebase Hosting URL loads with zero console errors, authenticates anonymously, connects to Firestore `rooms/{roomCode}`, and executes the 4-mode Hybrid AI Workbench",
+    "End-to-end Firestore sync (`utterances`, `caregiverPrompts` Yes/No loop, `therapyBoards`, `hybridTelemetry`) is verified across Android and Web"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Build production Web bundle in VoxBridge/web/",
+      "details": "Run `npm run typecheck`, `npm test -- --run`, and `npm run build` inside `d:\\Hackathons\\firebasehybridaihackathon_devpost\\VoxBridge\\web\\`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Deploy Firestore rules and Web Workbench to Firebase Hosting",
+      "details": "From `d:\\Hackathons\\firebasehybridaihackathon_devpost\\VoxBridge\\`, run `firebase deploy --only firestore:rules,hosting` using the authenticated global `firebase` CLI and record the live `https://<project-id>.web.app` URL.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Verify live Hosting URL and cross-platform Android <-> Web sync",
+      "details": "Verify that the deployed `https://<project-id>.web.app` URL renders the Chrome 139+ Workbench, executes sample scenes and therapy board generation, and syncs `rooms/{roomCode}` documents cleanly with the Android communicator.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-7",
+    "TASK-10"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Record the exact live `https://<project-id>.web.app` Hosting URL in `VoxBridge/README.md` and `.agent/logs/LOG.md` for Devpost judges."
+  ]
+}

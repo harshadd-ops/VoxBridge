@@ -1,0 +1,165 @@
+<resources>
+    <!-- Untranslatable Strings -->
+    <string name="app_name" translatable="false">Vakyam</string>
+
+    <!-- Gaze Types -->
+    <string name="Straight">Straight</string>
+    <string name="Left">Left</string>
+    <string name="Right">Right</string>
+    <string name="Up">Up</string>
+    <string name="LeftUp">Left Up</string>
+    <string name="RightUp">Right Up</string>
+    <string name="Closed">Closed</string>
+
+    <!-- Text Entry Modes -->
+    <string name="TextEntryMode1">Letter by letter</string>
+    <string name="TextEntryMode2">Ambiguous keyboard only</string>
+    <string name="TextEntryMode3">Ambiguous keyboard + LLM</string>
+
+    <!-- Settings UI Strings -->
+    <string name="Settings_TopBarTitle">Settings</string>
+    <string name="Settings_Title">Settings</string>
+    <string name="Settings_GazeType">Gaze type</string>
+    <string name="Settings_IrisLightingThreshold">Lighting threshold</string>
+    <string name="Settings_GazeSensitivity">Sensitivity</string>
+    <string name="Settings_TextEntryMode">Text entry mode</string>
+    <string name="Settings_Language">Language</string>
+
+    <!-- Calibration UI Strings -->
+    <string name="Calibration_TopBarTitle">Calibrate</string>
+    <string name="Calibration_Title">Eye calibration</string>
+    <string name="Calibration_Description">Calibrate your eyes for Vakyam to recognize your eye gestures. Make sure your eyes are on the same level as the front-end camera (see the picture). Press start, then hold your gaze in each direction until you hear a beep. Each direction is captured automatically.</string>
+    <string name="Calibration_Continue">Continue</string>
+    <string name="Calibration_Start">Start</string>
+    <string name="Calibration_Restart">Restart</string>
+    <string name="Calibration_CaptureNow">Capture now</string>
+    <string name="Calibration_StatusListen">Listen to the instruction…</string>
+    <string name="Calibration_StatusNoFace">Face not found. Keep your face in front of the camera.</string>
+    <string name="Calibration_StatusNoEyes">Eyes not visible. Move your face into view.</string>
+    <string name="Calibration_StatusEyesClosed">Keep your eyes open.</string>
+    <string name="Calibration_StatusPhoneMoving">Hold the phone still.</string>
+    <string name="Calibration_StatusHoldGaze">Hold your gaze steady.</string>
+    <string name="Calibration_StatusLookFurther">Move your eyes further in that direction.</string>
+    <string name="Calibration_StatusHolding">Hold… capturing</string>
+    <string name="Calibration_LookStraight">Look straight</string>
+    <string name="Calibration_LookLeft">Look left</string>
+    <string name="Calibration_LookRight">Look right</string>
+    <string name="Calibration_LookUp">Look up</string>
+    <string name="Calibration_LookLeftUp">Look left and up</string>
+    <string name="Calibration_LookRightUp">Look right and up</string>
+    <string name="Calibration_SwitchEyes">Switch eyes</string>
+    <string name="Calibration_Finished">Calibration Finished!</string>
+
+    <!-- Text Entry UI Strings -->
+    <string name="TextEntry_TopBarTitle">Type</string>
+    <string name="TextEntry_Switch">Switch</string>
+    <string name="TextEntry_Delete">Delete</string>
+    <string name="TextEntry_Text">Text:</string>
+    <string name="TextEntry_NoMatch">No match</string>
+    <string name="TextEntry_NextPage">Next page</string>
+    <string name="TextEntry_EnterContext">Add Context: </string>
+    <string name="TextEntry_Finished">Finish</string>
+    <string name="TextEntry_EnableLLM">Enable LLM to generate</string>
+    <string name="TextEntry_Generating">Generating</string>
+    <string name="TextEntry_Back">Back</string>
+    <string name="TextEntry_Speak">Send &amp; Sync</string>
+    <string name="Scene_TopBarTitle">Scene</string>
+    <string name="Oracle_TopBarTitle">Oracle</string>
+    <string name="HybridHud_Default">🟢 ON_DEVICE · Gemini Nano 4 · $0.00 · 0B PII</string>
+    <string name="TextEntry_HintTyped">Letters you choose appear here</string>
+    <string name="TextEntry_HintSentence">Your sentence appears here</string>
+    <string name="TextEntry_HeardContext">Heard: %1$s</string>
+    <string name="TextEntry_HintContext">Context, e.g. the question you were asked</string>
+
+    <!-- Quick Chat Strings -->
+
+    <string name="QuickChat_TopBarTitle">Quick chat</string>
+    <string name="QuickChat_BackMenuButton">Back to home page</string>
+    <string name="QuickChat_BackButton">Back</string>
+    <string name="QuickChat_Category1">Basic needs</string>
+    <string name="QuickChat_Category2">Emotions</string>
+    <string name="QuickChat_Category3">Surroundings</string>
+    <string name="QuickChat_Category4">Activities</string>
+    <string name="QuickChat_Category5">Medical needs</string>
+
+    <string name="QuickChat_Category1_1">I want to eat something.</string>
+    <string name="QuickChat_Category1_2">I want to sleep.</string>
+    <string name="QuickChat_Category1_3">I want to go to the bathroom.</string>
+    <string name="QuickChat_Category1_4">I want to drink water.</string>
+    <string name="QuickChat_Category1_5">I want to rest.</string>
+
+    <string name="QuickChat_Category2_1">I am happy.</string>
+    <string name="QuickChat_Category2_2">I am sad.</string>
+    <string name="QuickChat_Category2_3">I am angry.</string>
+    <string name="QuickChat_Category2_4">I am scared.</string>
+    <string name="QuickChat_Category2_5">I am confused.</string>
+
+    <string name="QuickChat_Category3_1">I feel hot.</string>
+    <string name="QuickChat_Category3_2">I feel cold.</string>
+    <string name="QuickChat_Category3_3">It is too noisy.</string>
+    <string name="QuickChat_Category3_4">It is too bright.</string>
+    <string name="QuickChat_Category3_5">It is too dark.</string>
+
+    <string name="QuickChat_Category4_1">I want to go outside.</string>
+    <string name="QuickChat_Category4_2">I want to read the newspaper.</string>
+    <string name="QuickChat_Category4_3">I want to listen to music.</string>
+    <string name="QuickChat_Category4_4">I want to watch television.</string>
+    <string name="QuickChat_Category4_5">I want to listen to the radio.</string>
+
+    <string name="QuickChat_Category5_1">I feel some pain.</string>
+    <string name="QuickChat_Category5_2">I feel extreme pain.</string>
+    <string name="QuickChat_Category5_3">I need to eat my pills.</string>
+    <string name="QuickChat_Category5_4">I need to go to the hospital.</string>
+    <string name="QuickChat_Category5_5">I feel fine.</string>
+
+    <!-- Clinician UI Strings -->
+    <string name="Clinician_TopBarTitle">Data</string>
+    <string name="Clinician_GazeInputLog">Gaze input log</string>
+    <string name="Settings_Error">Gaze Error</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="Sensor_ThermalCritical">The phone is warm, so Vakyam is running a little slower while it cools down. Eye typing keeps working. This clears by itself once the phone has cooled.</string>
+    <string name="Sensor_ChipThermal">Phone warm</string>
+    <string name="Sensor_ChipChargingWarm">Charging warm</string>
+    <string name="Sensor_ChipChargingHot">Unplug charger</string>
+    <string name="Sensor_ChargingWarm">Phone is warm while charging — check airflow around the charger</string>
+    <string name="Sensor_ChargingHot">Phone is overheating — unplug the charger and improve airflow</string>
+    <string name="Sensor_ChargingHotSpoken">Caregiver, the phone is overheating. Please unplug the charger.</string>
+    <string name="Sensor_HealthWaiting">Sensor health: waiting…</string>
+    <string name="Sensor_TestTitle">Sensor test — simulate a condition (tap again to turn off)</string>
+    <string name="Sensor_TestDarkRoom">Dark room</string>
+    <string name="Sensor_TestHotPhone">Hot phone</string>
+    <string name="Sensor_TestChargingHot">Charging hot</string>
+    <string name="Sensor_TestWarmLight">Warm light</string>
+    <string name="Sensor_TestReset">Reset all</string>
+    <string name="Sensor_TestTiredEyes">Tired eyes</string>
+    <string name="Sensor_ChipRestEyes">Rest your eyes</string>
+    <string name="Sensor_RestEyes">You look tired — have a rest. You are blinking less than usual, which dries the eyes. Close your eyes for a few seconds.</string>
+
+    <!-- Yes / No -->
+    <string name="YesNo_Yes">Yes</string>
+    <string name="YesNo_No">No</string>
+    <string name="YesNo_Back">Back to typing</string>
+    <string name="YesNo_NoAnswer">No answer</string>
+
+    <string name="QuickChat_MyPhrases">My phrases</string>
+    <string name="QuickChat_MyPhrasesEmpty">Sentences you speak in Text or Spell will appear here.</string>
+    <string name="TypingTest_Title">Typing speed test</string>
+    <string name="TypingTest_Start">New test</string>
+    <string name="TypingTest_Share">Share results</string>
+    <string name="TypingTest_ChoosePhrase">Sentence to type</string>
+    <string name="TypingTest_Armed">Test ready. Open Text or Spell; the clock starts at the first eye selection and stops when the sentence is spoken.</string>
+    <string name="TypingTest_NoResults">No typing tests yet.</string>
+    <string name="TypingTest_Banner">TYPING TEST · type: %1$s · %2$s</string>
+    <string name="TypingTest_Waiting">waiting for the first selection</string>
+    <string name="TypingTest_Running">%1$d s, %2$d selections</string>
+    <string name="TypingTest_Finished">TEST DONE · “%1$s” · %2$s</string>
+    <string name="TypingTest_Done">Done</string>
+    <string name="TypingTest_Close">Close</string>
+    <string name="Vocabulary_Title">Personal vocabulary</string>
+    <string name="Vocabulary_Forget">Forget…</string>
+    <string name="Vocabulary_ForgetTitle">Forget mistyped words and sentences</string>
+    <string name="Vocabulary_Empty">Nothing learned yet. Words and sentences the patient speaks in Text or Spell are remembered and suggested first in every mode.</string>
+    <string name="Vocabulary_Words">Words learned: %1$d</string>
+    <string name="Vocabulary_Phrases">Sentences learned: %1$d</string>
+</resources>

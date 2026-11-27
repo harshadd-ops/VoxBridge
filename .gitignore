@@ -1,0 +1,52 @@
+*.iml
+.gradle/
+.kotlin/
+local.properties
+.idea/
+.DS_Store
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Environment variables, secrets, and App Check debug tokens (NEVER commit)
+.env
+.env.*
+*.env
+!.env.example
+*debug-token*
+*debug_token*
+appcheck-debug*
+service-account*.json
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Web Workbench dependencies & build artifacts
+web/node_modules/
+web/dist/
+web/.env
+web/.env.*
+!web/.env.example
+
+# The Gemma model is ~2.6 GB and is pushed to the device with adb, never bundled or committed.
+Models/*.litertlm
+*.litertlm
+
+# The offline speech model (~150 MB) is pushed to the device with adb as well.
+Models/asr/
+
+# Serena MCP tool metadata
+.serena/
+
+# JVM crash dumps and editor settings
+hs_err_pid*.log
+replay_pid*.log
+.vscode/
+
+# Python tooling
+__pycache__/
+*.pyc
+.iqoo_maximizer.pid

@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidRoomCode(roomCode) {
+      return roomCode is string
+        && roomCode.size() >= 4
+        && roomCode.size() <= 12
+        && roomCode.matches('^[A-Z0-9]+$');
+    }
+
+    // Room-scoped multi-platform sync between Android Pocket Communicator and Chrome 139+ Workbench
+    match /rooms/{roomCode} {
+      allow get, create, update: if isSignedIn() && isValidRoomCode(roomCode);
+      allow list, delete: if false;
+
+      match /utterances/{utteranceId} {
+        allow read, create, update: if isSignedIn() && isValidRoomCode(roomCode);
+        allow delete: if false;
+      }
+
+      match /caregiverPrompts/{promptId} {
+        allow read, create, update: if isSignedIn() && isValidRoomCode(roomCode);
+        allow delete: if false;
+      }
+
+      match /therapyBoards/{boardId} {
+        allow read, create, update: if isSignedIn() && isValidRoomCode(roomCode);
+        allow delete: if false;
+      }
+
+      match /lexicon/{wordId} {
+        allow read, create, update: if isSignedIn() && isValidRoomCode(roomCode);
+        allow delete: if false;
+      }
+
+      match /typingTrials/{trialId} {
+        allow read, create, update: if isSignedIn() && isValidRoomCode(roomCode);
+        allow delete: if false;
+      }
+
+      match /hybridTelemetry/{eventId} {
+        allow read, create, update: if isSignedIn() && isValidRoomCode(roomCode);
+        allow delete: if false;
+      }
+    }
+  }
+}

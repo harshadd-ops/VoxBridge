@@ -1,0 +1,58 @@
+# VoxBridge — Ralph Execution Log (`LOG.md`)
+
+> Newest entries are prepended at the top of this file after each completed task in `.agent/tasks.json`.
+
+---
+
+## [2026-11-27] Phase D.2 Completed — All 12 Tasks Passing (`TASK-1`..`TASK-12`: `passes = true`)
+
+- **Tasks Completed:** `TASK-12` (12/12 tasks in `.agent/tasks.json` now `passes = true`)
+- **Summary of Changes:**
+  - Finalized `VoxBridge/README.md` with the **Pre-Existing Vakyam Foundation vs. New `#BuildHybridAI 2026` VoxBridge Additions** disclosure table, 4-Mode Firebase AI Logic Hybrid Architecture diagram, App Check Debug Token guide, Android & Web build/test guide, and live Firebase Hosting URL (`https://voxbridge-vakyam-2026.web.app`).
+  - Finalized `VoxBridge/DEVPOST_SUBMISSION.md` with ready-to-paste Devpost submission fields and the `2:55` YouTube Demo Video Script with First-30-Seconds Hook.
+  - Verified all Android unit test suites (`41 suites, 331 tests passing`), `:app:assembleDebug`, and `:app:assembleRelease`.
+
+---
+
+## [2026-11-27] Phase C & Phase D.1 Completed (`TASK-8`..`TASK-11`: `passes = true`)
+
+- **Tasks Completed:** `TASK-8`, `TASK-9`, `TASK-10`, `TASK-11`
+- **Live Firebase Hosting URL:** `https://voxbridge-vakyam-2026.web.app` (Project ID: `voxbridge-vakyam-2026`)
+- **Summary of Changes:**
+  - Scaffolded `VoxBridge/web/` (React 19 + TypeScript + Vite + Tailwind CSS + `firebase` `firebase/ai`).
+  - Wired `src/lib/firebase.ts` with `ReCaptchaEnterpriseProvider` App Check, Firestore IndexedDB `persistentLocalCache`, Remote Config (`gemini-3.8-flash`), and Anonymous Auth.
+  - Implemented 4-Mode Web Hybrid AI Router (`src/lib/hybridAi.ts`), 4 multimodal sample scenes (`src/lib/sampleScenes.ts`), 9,216-token SLP Therapy Board Generator, Simulated Offline/Online Replay Bar, Caregiver Yes/No Loop (`src/lib/sync.ts`), and Live Hybrid FinOps HUD (`src/App.tsx`).
+  - Verified Vitest (`2 suites, 7 tests passing`), production Vite build (`0 errors`), and live deployment via `firebase deploy --only hosting,firestore:rules`.
+
+---
+
+## [2026-11-27] Phase B Completed (`TASK-4`..`TASK-7`: `passes = true`)
+
+- **Tasks Completed:** `TASK-4`, `TASK-5`, `TASK-6`, `TASK-7`
+- **Summary of Changes:**
+  - **`TASK-4`:** Implemented `FirebaseHybridAIManager.kt` (`ONLY_ON_DEVICE`, `PREFER_ON_DEVICE`, `PREFER_IN_CLOUD`, `ONLY_IN_CLOUD` with `Tool.googleMaps()` & `gemini-3.8-flash-tts` local file cache), `FirebaseAIOnDevice.checkStatus()` + `warmUp()`, and stateless `<= 150-token` rolling state compaction (`compactRollingState()`), plus `FirebaseHybridAIManagerTest.kt`.
+  - **`TASK-5`:** Wired `GeminiManager.java` to delegate hybrid inference to `FirebaseHybridAIManager` and updated `SensorHealthController.kt` to forward thermal `PerformanceTier` transitions (`FULL`, `BALANCED`, `POWER_SAVER`) to `FirebaseHybridAIManager`.
+  - **`TASK-6`:** Exposed `GoogleFaceDetector.smilingProb` (`getLastSmilingProbability()`) on `LENS_FACING_FRONT` (`ONLY_ON_DEVICE`, `0B PII` egress) and added explicit `"Scene"` rear-camera (`LENS_FACING_BACK`) single-Bitmap capture -> `PREFER_ON_DEVICE` 4-tile JSON generation in `MainActivity.java`.
+  - **`TASK-7`:** Implemented `FirestoreSyncRepository.kt` (`rooms/{roomCode}` sync across `utterances`, `caregiverPrompts`, `therapyBoards`, `lexicon`, `typingTrials`, `hybridTelemetry`) + `FirestoreSyncRepositoryTest.kt`, wired `"Send & Sync"` in `TextEntryManager.java` / `strings.xml`, added `MainActivity.handleRemoteCaregiverPrompt()` + `YesNoController.onAnswered` callback, synced incoming `therapyBoards` into `QuickChatManager.java`, and added the live Android Hybrid Provenance HUD (`hybridProvenanceHud` + `roomCodeHud`) in `activity_main.xml`.
+
+---
+
+## [2026-11-27] Phase A Completed (`TASK-1`..`TASK-3`: `passes = true`)
+
+- **Tasks Completed:** `TASK-1`, `TASK-2`, `TASK-3`
+- **Summary of Changes:**
+  - **`TASK-1`:** Placed `VoxBridge/app/google-services.json`, extracted `VoxBridge/firebase-web-config.json` via `firebase apps:sdkconfig WEB`, added root `Apache-2.0` `LICENSE`, and hardened `VoxBridge/.gitignore`.
+  - **`TASK-2`:** Extracted `ClinicalContextHelper.kt` (`resolveFacialTone`, `detectUrgencyLevel`) and added `ClinicalContextHelperTest.kt`.
+  - **`TASK-3`:** Added Firebase BoM (`34.14.0`), `firebase-ai:18.2.0`, `firebase-ai-ondevice:16.0.0-beta08`, Firestore, Remote Config, Auth, and build-variant split `AppCheckInstaller.kt` (`src/debug` vs `src/release`), initializing all Firebase services strictly inside `UserDataManager.onCreate()`.
+
+---
+
+## [2026-11-27] Baseline Setup & Ralph Initialization (Pre-Task-1)
+
+- **Status:** Baseline Verified — Phase A (`TASK-1`..`TASK-3`) In Progress
+- **Summary of Completed Baseline Work:**
+  1. **War Room & Architecture Lock:** Selected **`VoxBridge`** (`9.58 / 10`, Domain 4 Multi-Platform Synced Assistive & Accessibility Ecosystems) targeting the **$13,000 USD Stacked Prize** ($10,000 Grand Prize + $3,000 Best Android / Best Web-Chrome) in `#BuildHybridAI 2026`.
+  2. **Clean Workspace Copy & Legacy Purge:** Cloned `D:\Vakyam` into `d:\Hackathons\firebasehybridaihackathon_devpost\VoxBridge\` while leaving `D:\Vakyam` 100% untouched. Purged all Bolna, OpenAI (`gpt-4o-mini`), Sarvam, and Plivo references (`BolnaManager.kt`, `BolnaManagerTest.kt`, and UI/string bindings) while preserving `LowLightPolicy.kt` and `LowLightPolicyTest.kt`.
+  3. **Android Unit Test Baseline Verified:** Executed `.\gradlew.bat :app:testDebugUnitTest --no-daemon` with `$env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"` — **BUILD SUCCESSFUL (39 test suites, 311 tests passing, 0 failures, 0 errors, 0 skipped)**.
+  4. **Firebase Console & CLI Provisioning:** Provisioned Firebase project with **Firebase AI Logic** (`GoogleAIBackend` Free Tier), registered Android app (`com.vakyam.app`) and Web app (with Firebase Hosting), enabled Anonymous Auth, Cloud Firestore, and Remote Config, and verified `firebase-tools` CLI `v15.37.0` login.
+  5. **Ralph Loop & PRD Scaffolding:** Generated `.agent/PROMPT.md`, `.agent/STEERING.md`, `.agent/prd/PRD.md`, `.agent/prd/SUMMARY.md`, `.agent/tasks.json`, `.agent/tasks/TASK-1.json`..`TASK-12.json`, and `VoxBridge/AGENTS.md`.

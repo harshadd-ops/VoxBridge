@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language = Hinglish: Hindi written in English letters, never Devanagari. Covers what the patient says and hears;
+     menus and buttons fall back to English. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="Calibration_StatusListen">Instruction suniye…</string>
+    <string name="Calibration_StatusNoFace">Chehra nahi dikh raha. Camera ke saamne aaiye.</string>
+    <string name="Calibration_StatusNoEyes">Aankhein nahi dikh rahi. Chehra camera ke saamne laaiye.</string>
+    <string name="Calibration_StatusEyesClosed">Aankhein khuli rakhiye.</string>
+    <string name="Calibration_StatusPhoneMoving">Phone ko hilne mat dijiye.</string>
+    <string name="Calibration_StatusHoldGaze">Nazar ek jagah rakhiye.</string>
+    <string name="Calibration_StatusLookFurther">Aankhein us taraf aur zyada le jaaiye.</string>
+    <string name="Calibration_StatusHolding">Rukiye… capture ho raha hai</string>
+    <string name="Calibration_LookStraight">Seedha dekhiye</string>
+    <string name="Calibration_LookLeft">Left dekhiye</string>
+    <string name="Calibration_LookRight">Right dekhiye</string>
+    <string name="Calibration_LookUp">Upar dekhiye</string>
+    <string name="Calibration_LookLeftUp">Left aur upar dekhiye</string>
+    <string name="Calibration_LookRightUp">Right aur upar dekhiye</string>
+    <string name="Calibration_Finished">Calibration ho gaya!</string>
+
+    <string name="QuickChat_BackButton">Peeche</string>
+    <string name="QuickChat_BackMenuButton">Home page par wapas</string>
+    <string name="QuickChat_Category1">Zaroorat</string>
+    <string name="QuickChat_Category2">Bhavnayein</string>
+    <string name="QuickChat_Category3">Kamra</string>
+    <string name="QuickChat_Category4">Manoranjan</string>
+    <string name="QuickChat_Category5">Dawai aur ilaaj</string>
+
+    <string name="QuickChat_Category1_1">Mujhe kuch khana hai.</string>
+    <string name="QuickChat_Category1_2">Mujhe sona hai.</string>
+    <string name="QuickChat_Category1_3">Mujhe bathroom jana hai.</string>
+    <string name="QuickChat_Category1_4">Mujhe paani peena hai.</string>
+    <string name="QuickChat_Category1_5">Mujhe aaram karna hai.</string>
+
+    <string name="QuickChat_Category2_1">Main khush hoon.</string>
+    <string name="QuickChat_Category2_2">Main udaas hoon.</string>
+    <string name="QuickChat_Category2_3">Mujhe gussa aa raha hai.</string>
+    <string name="QuickChat_Category2_4">Mujhe darr lag raha hai.</string>
+    <string name="QuickChat_Category2_5">Mujhe samajh nahi aa raha.</string>
+
+    <string name="QuickChat_Category3_1">Mujhe garmi lag rahi hai.</string>
+    <string name="QuickChat_Category3_2">Mujhe thand lag rahi hai.</string>
+    <string name="QuickChat_Category3_3">Bahut shor ho raha hai.</string>
+    <string name="QuickChat_Category3_4">Roshni bahut tez hai.</string>
+    <string name="QuickChat_Category3_5">Bahut andhera hai.</string>
+
+    <string name="QuickChat_Category4_1">Mujhe bahar jana hai.</string>
+    <string name="QuickChat_Category4_2">Mujhe akhbaar padhna hai.</string>
+    <string name="QuickChat_Category4_3">Mujhe gaane sunne hain.</string>
+    <string name="QuickChat_Category4_4">Mujhe TV dekhna hai.</string>
+    <string name="QuickChat_Category4_5">Mujhe radio sunna hai.</string>
+
+    <string name="QuickChat_Category5_1">Mujhe thoda dard ho raha hai.</string>
+    <string name="QuickChat_Category5_2">Mujhe bahut zyada dard ho raha hai.</string>
+    <string name="QuickChat_Category5_3">Mujhe dawai leni hai.</string>
+    <string name="QuickChat_Category5_4">Mujhe hospital jana hai.</string>
+    <string name="QuickChat_Category5_5">Main theek hoon.</string>
+
+    <string name="QuickChat_MyPhrases">Mere vaakya</string>
+    <string name="QuickChat_MyPhrasesEmpty">Text ya Spell mein bole gaye vaakya yahan dikhenge.</string>
+
+    <string name="Sensor_ChipThermal">Phone garam</string>
+    <string name="Sensor_ChipChargingWarm">Charging garam</string>
+    <string name="Sensor_ChipChargingHot">Charger nikaalein</string>
+    <string name="Sensor_ChargingHotSpoken">Phone bahut garam ho gaya hai. Kripya charger nikaal dijiye.</string>
+    <string name="Sensor_ChipRestEyes">Aankhon ko aaram dijiye</string>
+    <string name="Sensor_RestEyes">Aap thake hue lag rahe hain — thoda aaram kijiye. Aap palkein kam jhapka rahe hain, isse aankhein sookhti hain. Kuch second aankhein band rakhiye.</string>
+
+    <string name="YesNo_Yes">Haan</string>
+    <string name="YesNo_No">Nahi</string>
+    <string name="YesNo_Back">Typing par wapas</string>
+    <string name="YesNo_NoAnswer">Koi jawab nahi</string>
+
+    <string name="TextEntry_HintTyped">Aapke chune akshar yahan dikhenge</string>
+    <string name="TextEntry_HintSentence">Aapka vaakya yahan dikhega</string>
+    <string name="TextEntry_HeardContext">Suna: %1$s</string>
+    <string name="TextEntry_HintContext">Context, jaise aapse poocha gaya sawaal</string>
+</resources>

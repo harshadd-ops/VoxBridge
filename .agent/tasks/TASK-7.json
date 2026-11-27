@@ -1,0 +1,50 @@
+{
+  "id": "TASK-7",
+  "title": "Implement FirestoreSyncRepository.kt, \"Send & Sync\" finish button, MainActivity.handleRemoteCaregiverPrompt + YesNoController Firestore reply callback, and Android Hybrid Provenance HUD (Phase B.4)",
+  "category": "integration",
+  "description": "Implement `VoxBridge/app/src/main/java/com/demo/opencv/firebase/FirestoreSyncRepository.kt` to synchronize `rooms/{roomCode}` subcollections (`utterances`, `caregiverPrompts`, `therapyBoards`, `lexicon`, `typingTrials`, `hybridTelemetry`) with offline persistence. Wire the `\"Send & Sync\"` action in `text_mode_display.java` / `TextEntryManager.java`, add `MainActivity.handleRemoteCaregiverPrompt(promptId, question)` (bypassing the `\"Text\"` mode guard in `onSentenceForPatient`) with an `onAnswered` callback in `YesNoController.kt` that writes `YES`/`NO` back to Firestore, sync incoming `therapyBoards` into `QuickChatManager.java`, and display the live Hybrid Provenance HUD pill (`🟢 ON_DEVICE` vs `🔵 IN_CLOUD`, latency `ms`, `$0.00`, `0B PII`) on the Android UI.",
+  "acceptanceCriteria": [
+    "`VoxBridge/app/src/main/java/com/demo/opencv/firebase/FirestoreSyncRepository.kt` exists and syncs `utterances`, `caregiverPrompts`, `therapyBoards`, `lexicon`, `typingTrials`, and `hybridTelemetry` under `rooms/{roomCode}`",
+    "`YesNoController.kt` supports an `onAnswered: ((Boolean) -> Unit)?` callback invoked inside `accept()` when the user selects `YES` or `NO`",
+    "`MainActivity.java` implements `handleRemoteCaregiverPrompt(String promptId, String question)` on the UI thread (without being blocked by `!Objects.equals(presenter.getMode(), \"Text\")`), displays `YesNoOverlay`, speaks the question via TTS, and writes `YES`/`NO` + `status=\"ANSWERED\"` back to Firestore `caregiverPrompts/{promptId}`",
+    "Incoming Firestore `therapyBoards` automatically update custom categories/tiles in `QuickChatManager.java`",
+    "Android UI displays a live Hybrid Provenance HUD badge showing `inferenceSource` (`ON_DEVICE` vs `IN_CLOUD`), latency (`ms`), cost (`$0.00`), `0B PII`, and the 6-character `roomCode`",
+    "All JUnit tests (`FirestoreSyncRepositoryTest`, `YesNoControllerTest`, etc.) and `:app:assembleDebug` / `:app:assembleRelease` pass with 0 errors"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Create FirestoreSyncRepository.kt for rooms/{roomCode} sync",
+      "details": "Create `VoxBridge/app/src/main/java/com/demo/opencv/firebase/FirestoreSyncRepository.kt` implementing methods to publish `UtteranceEvent`, `HybridTelemetryEvent`, `LexiconEntry`, and `TypingTrial` documents, listen for `PENDING` documents in `rooms/{roomCode}/caregiverPrompts`, write `YES`/`NO` answers back to `caregiverPrompts/{promptId}`, and listen for SLP-generated `therapyBoards`.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Add onAnswered callback to YesNoController.kt and handleRemoteCaregiverPrompt to MainActivity.java",
+      "details": "Update `VoxBridge/app/src/main/java/com/demo/opencv/care/YesNoController.kt` to invoke an optional `onAnswered` callback inside `accept()` when `selectedOption` is `YES` or `NO`. In `MainActivity.java`, add `handleRemoteCaregiverPrompt(String promptId, String question)` on the UI thread that starts `YesNoOverlay` regardless of whether the user is in `Text` or `QuickChat` mode, and writes the selected `YES`/`NO` answer back via `FirestoreSyncRepository`.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Wire Send & Sync utterance publishing, TherapyBoard ingestion, and Android Hybrid Provenance HUD",
+      "details": "Connect `text_mode_display.java` / `TextEntryManager.java` and `QuickChatManager.java` to publish spoken utterances and telemetry via `FirestoreSyncRepository`, ingest synced `therapyBoards` into `QuickChatManager`, and render the Hybrid Provenance HUD pill (`🟢 ON_DEVICE · <ms> · $0.00 · 0B PII` / `🔵 IN_CLOUD · Gemini 3.8 + Maps/TTS`) + `Room: <roomCode>` in the Android UI.",
+      "pass": false
+    },
+    {
+      "step": 4,
+      "description": "Write unit tests and run full Android Gradle verification",
+      "details": "Add unit tests in `FirestoreSyncRepositoryTest.kt` and update `YesNoControllerTest.kt`. Run `$env:JAVA_HOME=\"C:\\Program Files\\Android\\Android Studio\\jbr\"; .\\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --no-daemon`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-3",
+    "TASK-4",
+    "TASK-5",
+    "TASK-6"
+  ],
+  "estimatedComplexity": "high",
+  "technicalNotes": [
+    "`MainActivity.onSentenceForPatient()` has an existing guard `if (!Objects.equals(presenter.getMode(), \"Text\")) return;`—do not route remote caregiver prompts through that guard; use `handleRemoteCaregiverPrompt()` so prompts display in any mode."
+  ]
+}

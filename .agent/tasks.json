@@ -1,0 +1,86 @@
+[
+  {
+    "id": "TASK-1",
+    "title": "Prerequisite verification, google-services.json placement, LICENSE (Apache-2.0), .gitignore, and Web firebaseConfig extraction (Phase A.1)",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-1.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-2",
+    "title": "Extract ClinicalContextHelper.kt (resolveFacialTone, detectUrgencyLevel) + unit tests (Phase A.2)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-2.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-3",
+    "title": "Wire Firebase BoM + AI Logic + App Check (src/debug & src/release AppCheckInstaller.kt) + UserDataManager.onCreate() init (Phase A.3)",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-3.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-4",
+    "title": "Implement 4-mode FirebaseHybridAIManager.kt (ONLY_ON_DEVICE, PREFER_ON_DEVICE, PREFER_IN_CLOUD, ONLY_IN_CLOUD with Maps Grounding & gemini-3.8-flash-tts) + unit tests (Phase B.1)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-4.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-5",
+    "title": "Wire GeminiManager.java & SensorHealthController.kt thermal/sensor PerformanceTier forwarding to FirebaseHybridAIManager (Phase B.2)",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-5.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-6",
+    "title": "Expose GoogleFaceDetector.smilingProbability (LENS_FACING_FRONT) & implement explicit \"Scene\" rear-camera (LENS_FACING_BACK) single-Bitmap 4-tile capture in MainActivity (Phase B.3)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-6.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-7",
+    "title": "Implement FirestoreSyncRepository.kt, \"Send & Sync\" finish button, MainActivity.handleRemoteCaregiverPrompt + YesNoController Firestore reply callback, and Android Hybrid Provenance HUD (Phase B.4)",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-7.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-8",
+    "title": "Scaffold VoxBridge/web/ (React 19 + TypeScript + Vite + Tailwind + firebase v12.5.0+/v13+) with App Check, Remote Config, Anonymous Auth & Firestore persistentLocalCache (Phase C.1)",
+    "category": "setup",
+    "specFilePath": ".agent/tasks/TASK-8.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-9",
+    "title": "Build Web 4-Mode Hybrid AI Engine (initializeDeviceModel user-gesture flow, 9,216-token SLP Therapy Board generator, multimodal sample scenes & Offline/Online Replay Bar) (Phase C.2)",
+    "category": "functional",
+    "specFilePath": ".agent/tasks/TASK-9.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-10",
+    "title": "Build Live Caregiver Yes/No Prompt Loop, Real-Time Utterance/Mastery Sync & Live Hybrid FinOps HUD in VoxBridge/web/, plus Vitest tests & Firebase Hosting configuration (firebase.json, .firebaserc, firestore.rules) (Phase C.3)",
+    "category": "ui-ux",
+    "specFilePath": ".agent/tasks/TASK-10.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-11",
+    "title": "Deploy VoxBridge/web/ to Firebase Hosting & verify end-to-end Android <-> Chrome 139+ Firestore sync (Phase D.1)",
+    "category": "integration",
+    "specFilePath": ".agent/tasks/TASK-11.json",
+    "passes": true
+  },
+  {
+    "id": "TASK-12",
+    "title": "Finalize VoxBridge/README.md (Pre-Existing Vakyam vs #BuildHybridAI 2026 Additions, App Check Debug Token Guide, Architecture Diagrams) & 3:00 Demo Video Script verification (Phase D.2)",
+    "category": "documentation",
+    "specFilePath": ".agent/tasks/TASK-12.json",
+    "passes": true
+  }
+]

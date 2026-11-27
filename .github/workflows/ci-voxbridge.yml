@@ -1,0 +1,145 @@
+name: VoxBridge Hybrid AI CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  guardrails-and-security:
+    name: "1. Hybrid AI Guardrails & Secret Scan"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Apache-2.0 LICENSE & Root Governance Files
+        run: |
+          test -f LICENSE
+          grep -q "Apache License" LICENSE
+          test -f MAP.md
+          test -f CLAUDE.md
+          test -f api/openapi.yaml
+
+      - name: Enforce Zero Deprecated Model & Zero startChat() Guardrails (F-04, F-10)
+        run: |
+          echo "Checking Android and Web source trees for forbidden patterns..."
+          if grep -RIn "startChat(" app/src/main/ web/src/ 2>/dev/null; then
+            echo "ERROR: startChat() is unsupported on-device and prohibited in hybrid flows (F-04)."
+            exit 1
+          fi
+          if grep -RInE "gemini-2\.[05]" app/src/main/ web/src/ 2>/dev/null; then
+            echo "ERROR: Legacy 2.x/2.5 model strings are prohibited (Dec 1, 2026 deprecation rule, F-10)."
+            exit 1
+          fi
+
+      - name: Validate .agent/ Ralph Task JSON Schemas
+        run: |
+          if [ -f .agent/tasks.json ]; then
+            jq empty .agent/tasks.json
+            for f in .agent/tasks/TASK-*.json; do
+              [ -f "$f" ] && jq empty "$f"
+            done
+          fi
+
+  android-build-and-test:
+    name: "2A. Android Communicator Unit Tests & Release Build"
+    needs: guardrails-and-security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Gradle 8.13 Compatible)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Ensure google-services.json Stub for CI PR Builds
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "${{ secrets.GOOGLE_SERVICES_JSON }}" ]; then
+              echo "${{ secrets.GOOGLE_SERVICES_JSON }}" > app/google-services.json
+            elif [ -f google-services.json ]; then
+              cp google-services.json app/google-services.json
+            fi
+          fi
+
+      - name: Run JVM Unit Tests (:app:testDebugUnitTest)
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Assemble Debug APK (:app:assembleDebug)
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Assemble Release APK (:app:assembleRelease — Verifies AppCheckInstaller Split)
+        run: ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Upload Unit Test Report & Debug APK Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxbridge-android-reports-and-apk
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/outputs/apk/debug/*.apk
+
+  web-build-and-test:
+    name: "2B. Chrome 139+ SLP Workbench Build & Vitest Evals"
+    needs: guardrails-and-security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install, Typecheck, Test & Build Web Workbench (if web/ initialized)
+        run: |
+          if [ -f web/package.json ]; then
+            cd web
+            npm ci
+            npm run test -- --run --if-present
+            npm run build
+          else
+            echo "web/ scaffold pending Phase C execution — skipping web build step."
+          fi
+
+  firebase-hosting-deploy:
+    name: "3. Deploy Chrome 139+ Workbench to Firebase Hosting"
+    needs: [android-build-and-test, web-build-and-test]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build & Deploy to Firebase Hosting (when FIREBASE_SERVICE_ACCOUNT is configured)
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -f web/package.json ] && [ -f firebase.json ]; then
+            SA_FILE="$(mktemp)"
+            trap 'rm -f "$SA_FILE"' EXIT
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$SA_FILE"
+            export GOOGLE_APPLICATION_CREDENTIALS="$SA_FILE"
+            cd web && npm ci && npm run build && cd ..
+            npx firebase-tools deploy --only hosting,firestore:rules --project voxbridge-vakyam-2026 --non-interactive
+          fi

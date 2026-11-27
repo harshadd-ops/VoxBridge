@@ -1,0 +1,39 @@
+{
+  "id": "TASK-5",
+  "title": "Wire GeminiManager.java & SensorHealthController.kt thermal/sensor PerformanceTier forwarding to FirebaseHybridAIManager (Phase B.2)",
+  "category": "integration",
+  "description": "Integrate `FirebaseHybridAIManager` into `VoxBridge/app/src/main/java/com/demo/opencv/AI/GeminiManager.java` as the primary AI inference spine while preserving deterministic offline fallback (`GemmaManager` / rule-based templates), and update `VoxBridge/app/src/main/java/com/demo/opencv/care/SensorHealthController.kt` to forward thermal and sensor `PerformanceTier` transitions (`FULL_30FPS`, `REDUCED_15FPS`, `TEXT_ONLY_SAFE_MODE`) to `FirebaseHybridAIManager`.",
+  "acceptanceCriteria": [
+    "`GeminiManager.java` routes sentence expansion, contextual prediction, and scene tile generation through `FirebaseHybridAIManager` and exposes the latest `HybridInferenceResult` provenance metadata (`inferenceSource`, `latencyMs`, `estimatedCostUsd`)",
+    "`GeminiManager.java` preserves graceful fallback to local `GemmaManager` / offline phrase templates if both AICore and network are unavailable",
+    "`SensorHealthController.kt` forwards `PerformanceTier` updates (`FULL_30FPS`, `REDUCED_15FPS`, `TEXT_ONLY_SAFE_MODE`) to `FirebaseHybridAIManager` in addition to `GemmaManager`",
+    "Existing and updated unit tests in `GeminiManager` / `SensorHealthControllerTest` pass 100% via `.\\gradlew.bat :app:testDebugUnitTest --no-daemon`"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Wire FirebaseHybridAIManager into GeminiManager.java",
+      "details": "Update `VoxBridge/app/src/main/java/com/demo/opencv/AI/GeminiManager.java` to hold/access `FirebaseHybridAIManager`, delegate phrase generation and contextual expansion to it, record the resulting `HybridInferenceResult` for the UI provenance HUD, and fall back cleanly to `GemmaManager` when running in pure JVM tests or without Firebase runtime.",
+      "pass": false
+    },
+    {
+      "step": 2,
+      "description": "Forward PerformanceTier from SensorHealthController.kt to FirebaseHybridAIManager",
+      "details": "Update `VoxBridge/app/src/main/java/com/demo/opencv/care/SensorHealthController.kt` (around `applyPerformanceTier` / line 256) so that thermal and sensor degradation tiers (`FULL_30FPS`, `REDUCED_15FPS`, `TEXT_ONLY_SAFE_MODE`) notify `FirebaseHybridAIManager.setPerformanceTier(tier)` to throttle multimodal bitmap calls under thermal stress.",
+      "pass": false
+    },
+    {
+      "step": 3,
+      "description": "Add/update unit tests and run Gradle verification gates",
+      "details": "Update or add unit tests verifying `SensorHealthController` -> `FirebaseHybridAIManager` tier forwarding and `GeminiManager` delegation. Run `$env:JAVA_HOME=\"C:\\Program Files\\Android\\Android Studio\\jbr\"; .\\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --no-daemon`.",
+      "pass": false
+    }
+  ],
+  "dependencies": [
+    "TASK-4"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Ensure `GeminiManager` unit tests continue to pass on the JVM without requiring a live Android Context or Firebase initialization."
+  ]
+}

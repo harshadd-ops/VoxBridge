@@ -1,0 +1,586 @@
+openapi: 3.1.0
+info:
+  title: VoxBridge Hybrid AI Logic & Firestore Sync API Contract
+  version: 0.1.0
+  summary: Canonical SDK & Real-Time Firestore Sync Contracts for VoxBridge (#BuildHybridAI 2026)
+  description: |
+    VoxBridge is a zero-middleman, cross-platform hybrid AI communication ecosystem built on **Firebase AI Logic**
+    (`firebase/ai` v12.5.0+ on Web Chrome 139+ and `com.google.firebase:firebase-ai:18.2.0` + `firebase-ai-ondevice:16.0.0-beta08` on Android)
+    and **Cloud Firestore Offline Persistence**.
+    This OpenAPI 3.1 specification documents the 4 Firebase AI Logic model contracts (`API-01`..`API-04` across `M-01`..`M-04`)
+    and the 4 Cloud Firestore real-time synchronization contracts (`API-05`..`API-08` across `E-01`..`E-06`).
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+servers:
+  - url: https://firebaseai.googleapis.com/v1beta
+    description: Firebase AI Logic Cloud Endpoint (GoogleAIBackend — Gemini 3.8 / 3.5 / 4 Series)
+  - url: https://firestore.googleapis.com/v1/projects/{projectId}/databases/(default)/documents
+    description: Cloud Firestore Real-Time Sync Plane (with Offline Persistence)
+    variables:
+      projectId:
+        default: voxbridge-hybrid-ai
+security:
+  - FirebaseAppCheck: []
+    FirebaseAnonymousAuth: []
+
+paths:
+  /local/m01-privacy-vault/sanitizeSceneAndAffect:
+    post:
+      operationId: sanitizeSceneAndAffect
+      summary: "API-01: Local Face/PII Scrubbing & Facial Tone Classification (M-01 ONLY_ON_DEVICE)"
+      description: |
+        Executes strictly on-device (`InferenceMode.ONLY_ON_DEVICE` via Gemini Nano 4 + `ClinicalContextHelper.kt`).
+        Guarantees 0 bytes of raw camera or biometric PII ever leave the device (`F-02`).
+      tags:
+        - FirebaseAILogicHybrid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SanitizeAffectRequest"
+      responses:
+        "200":
+          description: Sanitized scene tags and resolved facial affect tone (`0B PII` egress).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SanitizeAffectResponse"
+
+  /hybrid/m02-edge-reflex/generateReflexTiles:
+    post:
+      operationId: generateReflexTiles
+      summary: "API-02: <140ms Speculative Scene-to-4-Tiles JSON Reflex (M-02 PREFER_ON_DEVICE)"
+      description: |
+        Single-turn stateless `generateContent()` call (`startChat()` banned per `ADR-0002`) taking 1 upright rear-camera
+        `Bitmap` / `image/jpeg` (`<=1024px`) and a `<=150-token` compacted rolling state (`F-03`, `F-04`), returning 4
+        contextually grounded AAC tiles (`<=180` output tokens) on Android or 8 therapy board tiles on Chrome 139+ (`F-08`).
+      tags:
+        - FirebaseAILogicHybrid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReflexTilesRequest"
+      responses:
+        "200":
+          description: Deterministic flat JSON tile array with `inferenceSource` provenance.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReflexTilesResponse"
+
+  /hybrid/m03-multilingual/expandUtterance:
+    post:
+      operationId: expandMultilingualUtterance
+      summary: "API-03: Language-Aware Indic & Multilingual Expansion (M-03 PREFER_IN_CLOUD)"
+      description: |
+        Routes Hindi (`hi`), Marathi (`mr`), and Tamil (`ta`) conversational expansion to `gemini-3.8-flash` when online
+        (respecting Android AICore's English/Korean local validation boundary) and degrades gracefully to local cached tiles when offline (`F-06`).
+      tags:
+        - FirebaseAILogicHybrid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MultilingualExpandRequest"
+      responses:
+        "200":
+          description: Culturally calibrated Indic/multilingual utterance with phonetic hint.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MultilingualExpandResponse"
+
+  /cloud/m04-grounded-oracle/groundAndSynthesize:
+    post:
+      operationId: groundLocationAndSynthesizeSpeech
+      summary: "API-04: Google Maps Grounding + Gemini 3.8 TTS Synthesis (M-04 ONLY_IN_CLOUD)"
+      description: |
+        Invokes Server Prompt Template `voxbridge-scene-grounding-v1` (`templateGenerativeModel`) with Google Maps Grounding (`F-05`)
+        and synthesizes expressive speech via `gemini-3.8-flash-tts` cached locally via `AudioManager` (`F-06`).
+      tags:
+        - FirebaseAILogicHybrid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GroundedOracleRequest"
+      responses:
+        "200":
+          description: Place-grounded utterance and local SHA-256 audio cache reference.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GroundedOracleResponse"
+
+  /rooms/{roomCode}:
+    put:
+      operationId: syncRoomSession
+      summary: "API-05: Create or Sync Cross-Platform RoomSession (E-01)"
+      tags:
+        - FirestoreOfflineSync
+      parameters:
+        - $ref: "#/components/parameters/RoomCodeParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomSession"
+      responses:
+        "200":
+          description: RoomSession synchronized across Android and Chrome 139+.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoomSession"
+
+  /rooms/{roomCode}/utterances:
+    post:
+      operationId: publishUtteranceAndTelemetry
+      summary: "API-06: Publish Spoken UtteranceEvent (E-02) & HybridTelemetryEvent (E-06)"
+      tags:
+        - FirestoreOfflineSync
+      parameters:
+        - $ref: "#/components/parameters/RoomCodeParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UtteranceEvent"
+      responses:
+        "201":
+          description: UtteranceEvent persisted (or queued in offline cache).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtteranceEvent"
+
+  /rooms/{roomCode}/caregiverPrompts/{promptId}:
+    patch:
+      operationId: dispatchAndAnswerCaregiverPrompt
+      summary: "API-07: Bidirectional Caregiver Yes/No Prompt & YesNoOverlay Answer Loop (E-03)"
+      tags:
+        - FirestoreOfflineSync
+      parameters:
+        - $ref: "#/components/parameters/RoomCodeParam"
+        - name: promptId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CaregiverPrompt"
+      responses:
+        "200":
+          description: CaregiverPrompt dispatched from Chrome or answered via Android YesNoController.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CaregiverPrompt"
+
+  /rooms/{roomCode}/therapyBoards/{boardId}:
+    put:
+      operationId: publishTherapyBoard
+      summary: "API-08: Push 8-Tile SLP TherapyBoard from Chrome 139+ to Android QuickChatManager (E-04)"
+      tags:
+        - FirestoreOfflineSync
+      parameters:
+        - $ref: "#/components/parameters/RoomCodeParam"
+        - name: boardId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TherapyBoard"
+      responses:
+        "200":
+          description: TherapyBoard synced into Android QuickChatManager.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TherapyBoard"
+
+components:
+  securitySchemes:
+    FirebaseAppCheck:
+      type: apiKey
+      in: header
+      name: X-Firebase-AppCheck
+      description: Mandatory Firebase App Check attestation token (`useLimitedUseAppCheckTokens: true`).
+    FirebaseAnonymousAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Firebase Anonymous Authentication ID token (`FirebaseAuth.signInAnonymously()`).
+
+  parameters:
+    RoomCodeParam:
+      name: roomCode
+      in: path
+      required: true
+      description: 6-character uppercase alphanumeric pairing code (`E-01`).
+      schema:
+        type: string
+        pattern: "^[A-Z0-9]{6}$"
+        example: "VX94KP"
+
+  schemas:
+    InferenceSourceEnum:
+      type: string
+      enum: ["ON_DEVICE", "IN_CLOUD"]
+
+    InferenceModeEnum:
+      type: string
+      enum: ["ONLY_ON_DEVICE", "PREFER_ON_DEVICE", "PREFER_IN_CLOUD", "ONLY_IN_CLOUD"]
+
+    FacialToneEnum:
+      type: string
+      enum: ["WARM_HAPPY", "NEUTRAL_CALM", "URGENT_DISTRESS"]
+
+    UrgencyLevelEnum:
+      type: string
+      enum: ["LOW", "MEDIUM", "CRITICAL"]
+
+    SanitizeAffectRequest:
+      type: object
+      required: ["smilingProbability", "draftText"]
+      properties:
+        smilingProbability:
+          type: number
+          format: float
+          minimum: -1.0
+          maximum: 1.0
+          example: 0.84
+        draftText:
+          type: string
+          maxLength: 200
+          example: "morning tablet"
+        rawSceneTags:
+          type: array
+          items:
+            type: string
+
+    SanitizeAffectResponse:
+      type: object
+      required: ["facialTone", "urgencyLevel", "sanitizedObjects", "rawPiiEgressBytes", "inferenceSource"]
+      properties:
+        facialTone:
+          $ref: "#/components/schemas/FacialToneEnum"
+        urgencyLevel:
+          $ref: "#/components/schemas/UrgencyLevelEnum"
+        sanitizedObjects:
+          type: array
+          items:
+            type: string
+        rawPiiEgressBytes:
+          type: integer
+          const: 0
+        inferenceSource:
+          $ref: "#/components/schemas/InferenceSourceEnum"
+
+    CompactedRollingState:
+      type: object
+      required: ["recentUtterances", "facialTone", "urgencyLevel", "timeOfDay"]
+      properties:
+        recentUtterances:
+          type: array
+          maxItems: 3
+          items:
+            type: string
+        facialTone:
+          $ref: "#/components/schemas/FacialToneEnum"
+        urgencyLevel:
+          $ref: "#/components/schemas/UrgencyLevelEnum"
+        timeOfDay:
+          type: string
+          enum: ["MORNING", "AFTERNOON", "EVENING", "NIGHT"]
+        coarsePlace:
+          type: string
+
+    ReflexTileItem:
+      type: object
+      required: ["id", "category", "iconTag", "label", "spokenPhrase"]
+      properties:
+        id:
+          type: string
+        category:
+          type: string
+          enum: ["QUESTION", "REQUEST", "SYMPTOM", "SOCIAL", "URGENT"]
+        iconTag:
+          type: string
+        label:
+          type: string
+          maxLength: 40
+        spokenPhrase:
+          type: string
+          maxLength: 160
+
+    ReflexTilesRequest:
+      type: object
+      required: ["compactedState", "targetTileCount", "language"]
+      properties:
+        imageBase64Jpeg:
+          type: string
+          description: Upright resized JPEG/Bitmap (`<=1024px`).
+        compactedState:
+          $ref: "#/components/schemas/CompactedRollingState"
+        targetTileCount:
+          type: integer
+          enum: [4, 8]
+          default: 4
+        language:
+          type: string
+          default: "en"
+
+    ReflexTilesResponse:
+      type: object
+      required: ["sceneSummary", "confidenceScore", "tiles", "inferenceSource", "latencyMs"]
+      properties:
+        sceneSummary:
+          type: string
+        confidenceScore:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        tiles:
+          type: array
+          minItems: 4
+          maxItems: 8
+          items:
+            $ref: "#/components/schemas/ReflexTileItem"
+        inferenceSource:
+          $ref: "#/components/schemas/InferenceSourceEnum"
+        latencyMs:
+          type: integer
+
+    MultilingualExpandRequest:
+      type: object
+      required: ["englishIntent", "targetLanguage", "facialTone"]
+      properties:
+        englishIntent:
+          type: string
+        targetLanguage:
+          type: string
+          enum: ["hi", "mr", "ta", "te", "bn", "en"]
+        facialTone:
+          $ref: "#/components/schemas/FacialToneEnum"
+
+    MultilingualExpandResponse:
+      type: object
+      required: ["localizedText", "englishGloss", "language", "inferenceSource"]
+      properties:
+        localizedText:
+          type: string
+        phoneticHint:
+          type: string
+        englishGloss:
+          type: string
+        language:
+          type: string
+        inferenceSource:
+          $ref: "#/components/schemas/InferenceSourceEnum"
+
+    GroundedOracleRequest:
+      type: object
+      required: ["templateId", "sanitizedObjects", "targetLanguage"]
+      properties:
+        templateId:
+          type: string
+          default: "voxbridge-scene-grounding-v1"
+        sanitizedObjects:
+          type: string
+        coarseLatitude:
+          type: number
+        coarseLongitude:
+          type: number
+        targetLanguage:
+          type: string
+          default: "mr"
+        synthesizeAudio:
+          type: boolean
+          default: true
+
+    GroundedOracleResponse:
+      type: object
+      required: ["placeContext", "groundedUtterance", "audioCacheKey", "inferenceSource"]
+      properties:
+        placeContext:
+          type: string
+        groundedUtterance:
+          type: string
+        englishGloss:
+          type: string
+        audioCacheKey:
+          type: string
+        localAudioFilePath:
+          type: string
+        inferenceSource:
+          $ref: "#/components/schemas/InferenceSourceEnum"
+
+    RoomSession:
+      type: object
+      description: "Entity E-01: RoomSession"
+      required: ["roomCode", "activeLanguage", "activeCloudModel"]
+      properties:
+        roomCode:
+          type: string
+          pattern: "^[A-Z0-9]{6}$"
+        createdAt:
+          type: string
+          format: date-time
+        lastActiveAt:
+          type: string
+          format: date-time
+        activeLanguage:
+          type: string
+          default: "en"
+        activeCloudModel:
+          type: string
+          default: "gemini-3.8-flash"
+        patientAlias:
+          type: string
+
+    UtteranceEvent:
+      type: object
+      description: "Entity E-02: UtteranceEvent"
+      required: ["utteranceId", "text", "language", "tone", "urgencyLevel", "inferenceSource", "latencyMs", "piiBytesEgress"]
+      properties:
+        utteranceId:
+          type: string
+          format: uuid
+        text:
+          type: string
+        localizedText:
+          type: string
+        language:
+          type: string
+        tone:
+          $ref: "#/components/schemas/FacialToneEnum"
+        urgencyLevel:
+          $ref: "#/components/schemas/UrgencyLevelEnum"
+        inferenceSource:
+          $ref: "#/components/schemas/InferenceSourceEnum"
+        inferenceMode:
+          $ref: "#/components/schemas/InferenceModeEnum"
+        latencyMs:
+          type: integer
+        estimatedCostUsd:
+          type: number
+        piiBytesEgress:
+          type: integer
+          const: 0
+        placeContext:
+          type: string
+        audioCacheKey:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    CaregiverPrompt:
+      type: object
+      description: "Entity E-03: CaregiverPrompt"
+      required: ["promptId", "questionText", "senderRole", "status"]
+      properties:
+        promptId:
+          type: string
+          format: uuid
+        questionText:
+          type: string
+        senderRole:
+          type: string
+          enum: ["CAREGIVER", "SLP"]
+        status:
+          type: string
+          enum: ["PENDING", "ANSWERED"]
+        response:
+          type: ["string", "null"]
+          enum: ["YES", "NO", null]
+        responseLatencyMs:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        answeredAt:
+          type: ["string", "null"]
+          format: date-time
+
+    TherapyBoard:
+      type: object
+      description: "Entity E-04: TherapyBoard"
+      required: ["boardId", "title", "scenarioTag", "tiles", "generatedBySource"]
+      properties:
+        boardId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        scenarioTag:
+          type: string
+        tiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReflexTileItem"
+        generatedBySource:
+          $ref: "#/components/schemas/InferenceSourceEnum"
+        generationLatencyMs:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+
+    HybridTelemetryEvent:
+      type: object
+      description: "Entity E-06: HybridTelemetryEvent"
+      required: ["eventId", "platform", "modelId", "inferenceMode", "inferenceSource", "latencyMs", "rawPiiEgressBytes"]
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        platform:
+          type: string
+          enum: ["ANDROID", "WEB_CHROME"]
+        modelId:
+          type: string
+          enum: ["M-01", "M-02", "M-03", "M-04"]
+        inferenceMode:
+          $ref: "#/components/schemas/InferenceModeEnum"
+        inferenceSource:
+          $ref: "#/components/schemas/InferenceSourceEnum"
+        latencyMs:
+          type: integer
+        inputTokensEst:
+          type: integer
+        outputTokensEst:
+          type: integer
+        costSavedUsd:
+          type: number
+        rawPiiEgressBytes:
+          type: integer
+          const: 0
+        fallbackReason:
+          type: string
+        thermalTier:
+          type: string
+          enum: ["FULL", "DEGRADED", "SAFE_MODE"]
+        timestamp:
+          type: string
+          format: date-time

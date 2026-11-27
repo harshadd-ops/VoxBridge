@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "295289268217",
+    "project_id": "voxbridge-vakyam-2026",
+    "storage_bucket": "voxbridge-vakyam-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295289268217:android:713b09585bb5bbc8b87f28",
+        "android_client_info": {
+          "package_name": "com.vakyam.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA00UH6VkdAZq8pxrjeRc4ffu5nXhRZEE0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
