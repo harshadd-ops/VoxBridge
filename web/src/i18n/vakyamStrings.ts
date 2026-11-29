@@ -270,9 +270,6 @@ function getInitialTheme(): VakyamThemeMode {
   } catch {
     // Ignore storage access errors
   }
-  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
   return "light";
 }
 

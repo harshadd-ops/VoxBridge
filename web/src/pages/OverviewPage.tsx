@@ -199,7 +199,7 @@ export function OverviewPage() {
                   ? undefined
                   : { rotateX, scale, y: lift, transformOrigin: "50% 100%" }
               }
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 1 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.5, ease: [0.25, 1, 0.5, 1] }}
               className="will-change-transform"

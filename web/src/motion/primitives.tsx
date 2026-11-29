@@ -4,11 +4,11 @@ import { m, type Variants } from 'motion/react';
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT } },
+  hidden: { opacity: 1, y: 0 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
 };
 
-/** Fades and lifts its children once they scroll into view. */
+/** Gentle motion container that never hides content at opacity: 0 before scroll. */
 export const Reveal: React.FC<{
   children: React.ReactNode;
   className?: string;
@@ -19,28 +19,25 @@ export const Reveal: React.FC<{
   return (
     <Comp
       className={className}
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: '0px 0px -12% 0px' }}
-      transition={{ delay }}
+      initial={{ opacity: 0.99, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay, ease: EASE_OUT }}
     >
       {children}
     </Comp>
   );
 };
 
-/** Parent that staggers any `RevealItem` children as the group enters the viewport. */
+/** Container for card groups — immediately visible so below-the-fold cards never blank out. */
 export const RevealGroup: React.FC<{ children: React.ReactNode; className?: string; stagger?: number }> = ({
   children,
   className,
-  stagger = 0.08,
+  stagger = 0.06,
 }) => (
   <m.div
     className={className}
     initial="hidden"
-    whileInView="show"
-    viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+    animate="show"
     variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
   >
     {children}
@@ -53,7 +50,7 @@ export const RevealItem: React.FC<{ children: React.ReactNode; className?: strin
   </m.div>
 );
 
-/** Word-by-word masked rise for display headlines (mask-reveal-up pattern). */
+/** Display headline rendered immediately without hiding words off-screen before scroll. */
 export const MaskHeadline: React.FC<{
   text: string;
   className?: string;
@@ -69,23 +66,14 @@ export const MaskHeadline: React.FC<{
       id={id}
       className={className}
       aria-label={text}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.055, delayChildren: delay } } }}
+      initial={{ opacity: 0.99, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay, ease: EASE_OUT }}
     >
       {words.map((word, i) => (
         <React.Fragment key={`${word}-${i}`}>
-          <span aria-hidden="true" className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
-            <m.span
-              className="inline-block"
-              variants={{
-                hidden: { y: '110%' },
-                show: { y: '0%', transition: { duration: 0.85, ease: EASE_OUT } },
-              }}
-            >
-              {word}
-            </m.span>
+          <span aria-hidden="true" className="inline-block">
+            {word}
           </span>
           {i < words.length - 1 ? ' ' : null}
         </React.Fragment>
