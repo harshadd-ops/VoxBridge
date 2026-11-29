@@ -90,9 +90,9 @@ class FirebaseHybridAIManager internal constructor(
     ) {
         fun formatHudBadge(): String {
             return if (inferenceSource == SOURCE_ON_DEVICE) {
-                "🟢 ON_DEVICE · ${latencyMs}ms · $0.00 · 0B PII"
+                "ON-DEVICE · ${latencyMs}ms · $0.00 · 0B PII"
             } else {
-                "🔵 IN_CLOUD · $modelName · ${latencyMs}ms"
+                "IN-CLOUD · $modelName · ${latencyMs}ms"
             }
         }
     }

@@ -239,7 +239,7 @@ public class MainActivity extends AppCompatActivity
         hybridProvenanceHud = findViewById(R.id.hybridProvenanceHud);
         roomCodeHud = findViewById(R.id.roomCodeHud);
         if (roomCodeHud != null) {
-            roomCodeHud.setText("ROOM: " + userDataManager.getRoomCode());
+            roomCodeHud.setText(getString(R.string.RoomCode_Format, userDataManager.getRoomCode()));
             roomCodeHud.setOnClickListener(v -> showRoomCodePairingDialog());
         }
         oracleButton = findViewById(R.id.oracleButton);
@@ -248,6 +248,7 @@ public class MainActivity extends AppCompatActivity
         }
         FirebaseHybridAIManager.getInstance().init(this);
         FirebaseHybridAIManager.getInstance().addProvenanceListener(provenanceListener);
+        updateHybridHud(FirebaseHybridAIManager.getInstance().getLastResult());
         attachFirebaseAuthResubscription();
 
         typingTestBar = findViewById(R.id.typingTestBar);
@@ -359,11 +360,21 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void selectTopTab(int tabId) {
-        ViewGroup bar = findViewById(R.id.topTabBar);
-        for (int i = 0; i < bar.getChildCount(); i++) {
-            View tab = bar.getChildAt(i);
-            tab.setSelected(tab.getId() == tabId);
+        ViewGroup bar = findViewById(R.id.topTabGroup);
+        if (bar != null) {
+            for (int i = 0; i < bar.getChildCount(); i++) {
+                View tab = bar.getChildAt(i);
+                tab.setSelected(tab.getId() == tabId);
+            }
         }
+        boolean showHud = tabId == R.id.brandTitle
+                || tabId == R.id.clinicianModeButton
+                || tabId == R.id.devModeButton;
+        View hudBar = findViewById(R.id.hybridProvenanceBar);
+        View hudDivider = findViewById(R.id.hybridProvenanceDivider);
+        int vis = showHud ? View.VISIBLE : View.GONE;
+        if (hudBar != null) hudBar.setVisibility(vis);
+        if (hudDivider != null) hudDivider.setVisibility(vis);
     }
 
     private void setLocale(String language) {
@@ -505,7 +516,7 @@ public class MainActivity extends AppCompatActivity
             if (udm == null) return;
             String code = udm.getRoomCode();
             if (roomCodeHud != null) {
-                roomCodeHud.setText("ROOM: " + code);
+                roomCodeHud.setText(getString(R.string.RoomCode_Format, code));
             }
             FirestoreSyncRepository.getInstance().startRoomListeners(
                     code,
@@ -513,7 +524,7 @@ public class MainActivity extends AppCompatActivity
                     (boardTitle, phrases) -> mainHandler.post(() -> {
                         if (isFinishing() || isDestroyed() || presenter == null) return;
                         presenter.applyDynamicQuickChatTiles(boardTitle, phrases);
-                        Toast.makeText(MainActivity.this, "Synced SLP Board: " + boardTitle, Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, getString(R.string.BoardSynced_Toast, boardTitle), Toast.LENGTH_SHORT).show();
                     })
             );
         } catch (Throwable t) {
@@ -541,28 +552,40 @@ public class MainActivity extends AppCompatActivity
     private void showRoomCodePairingDialog() {
         UserDataManager udm = (UserDataManager) getApplication();
         if (udm == null) return;
+        int padH = getResources().getDimensionPixelSize(R.dimen.vk_space_xl);
+        int padV = getResources().getDimensionPixelSize(R.dimen.vk_space_s);
+        android.widget.FrameLayout container = new android.widget.FrameLayout(this);
+        container.setPadding(padH, padV, padH, padV);
+
         EditText input = new EditText(this);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(6), new InputFilter.AllCaps()});
         input.setHint("VOX26A");
         input.setText(udm.getRoomCode());
         input.setSelection(input.getText().length());
+        input.setMinHeight(Math.round(48 * getResources().getDisplayMetrics().density));
+        input.setPadding(padV * 2, padV, padV * 2, padV);
+        input.setBackgroundResource(R.drawable.text_rounded_dark);
+        input.setTextColor(ContextCompat.getColor(this, R.color.vk_ink));
+        input.setHintTextColor(ContextCompat.getColor(this, R.color.vk_ink_muted));
+        input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        container.addView(input);
 
         new AlertDialog.Builder(this)
-                .setTitle("Pair Chrome 139+ Room Code")
-                .setMessage("Enter the 6-character uppercase room code shown in the VoxBridge Web Workbench:")
-                .setView(input)
-                .setPositiveButton("Pair & Sync", (dialog, which) -> {
+                .setTitle(R.string.RoomPairing_Title)
+                .setMessage(R.string.RoomPairing_Message)
+                .setView(container)
+                .setPositiveButton(R.string.RoomPairing_Pair, (dialog, which) -> {
                     String entered = input.getText().toString().trim().toUpperCase(Locale.ROOT);
                     if (!UserDataManager.isValidRoomCode(entered)) {
-                        Toast.makeText(this, "Enter 6 letters/digits (e.g. VOX26A)", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.RoomPairing_Invalid, Toast.LENGTH_SHORT).show();
                         return;
                     }
                     udm.setRoomCode(entered);
                     startRoomSyncForCurrentRoom();
-                    Toast.makeText(this, "Paired to Room " + entered, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.RoomPairing_Success, entered), Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.RoomPairing_Cancel, null)
                 .show();
     }
 
@@ -580,9 +603,9 @@ public class MainActivity extends AppCompatActivity
             String ctx = udm != null ? udm.getTextEntryContext() : "";
             seedText = (ctx != null && !ctx.trim().isEmpty())
                     ? ctx.trim()
-                    : "Could you please help me check my medication schedule here?";
+                    : getString(R.string.Oracle_DefaultSeed);
         }
-        Toast.makeText(this, "Running M-04 Maps Grounding + Expressive TTS…", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.Oracle_Running, Toast.LENGTH_SHORT).show();
         hybridAI.generateMapsGroundedAndExpressiveTts(seedText, null, null, lang, result -> {
             mainHandler.post(() -> {
                 if (isFinishing() || isDestroyed()) return;
@@ -596,7 +619,7 @@ public class MainActivity extends AppCompatActivity
                         hybridAI.getLatestSmileProbability(),
                         result
                 );
-                Toast.makeText(MainActivity.this, "M-04 Oracle: " + result.getText(), Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, result.getText(), Toast.LENGTH_LONG).show();
             });
             return kotlin.Unit.INSTANCE;
         });
@@ -870,7 +893,7 @@ public class MainActivity extends AppCompatActivity
         }
 
         capturingRearScene = true;
-        Toast.makeText(this, "Capturing rear scene (PREFER_ON_DEVICE)…", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.Scene_Capturing, Toast.LENGTH_SHORT).show();
         try {
             if (boundAnalysis != null) {
                 cameraProvider.unbind(boundAnalysis);
