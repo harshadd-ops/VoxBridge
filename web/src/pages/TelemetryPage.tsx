@@ -1,6 +1,7 @@
 import React from "react";
 import { useVoxBridge } from "@/context/VoxBridgeContext";
 import { WorkbenchControlStrip } from "@/components/layout/WorkbenchControlStrip";
+import { JudgeGuideBanner } from "@/components/layout/JudgeGuideBanner";
 import { SectionHeader } from "@/components/layout/Section";
 import { TelemetryLedger } from "@/components/TelemetryLedger";
 
@@ -35,10 +36,22 @@ export function TelemetryPage() {
       <div className="container-x flex flex-col gap-6">
         <SectionHeader
           id="telemetry-heading"
-          eyebrow="Hybrid Provenance & FinOps"
+          eyebrow="Step 04 · Hybrid Provenance & FinOps"
           title="On-Device vs. Cloud Telemetry"
-          subtitle="Audit every inference call across Android AICore and Chrome 139+ Built-in AI—bridging the visibility gap for local execution."
+          subtitle="Every button you clicked in Steps 01–03 is audited here—proving local offload %, $0.00 token savings, 0B PII egress, and live Firebase App Check protection."
           align="start"
+        />
+
+        <JudgeGuideBanner
+          stepNumber="STEP 04 OF 04"
+          roleLabel="Proves FinOps Economics, Privacy & Firebase App Check"
+          summary="Firebase Console AI Monitoring only tracks cloud calls. VoxBridge logs every ON_DEVICE and IN_CLOUD inference event to Firestore so clinics can audit latency, cost savings, and privacy compliance."
+          steps={[
+            { step: "01", label: "Review the 4 KPI cards below (On-Device Offload %, p50 Latency, Cloud Cost Saved, 0B Raw PII)." },
+            { step: "02", label: "Inspect the ledger table to see every M-01..M-04 call you ran in Scene Lab or SLP Studio." },
+            { step: "03", label: "Click AppCheck & Config in the bar below to verify ReCaptchaEnterpriseProvider + Remote Config models." }
+          ]}
+          nextRoute={{ to: "/architecture", label: "Next: Architecture & Eye Keyboard" }}
         />
 
         <WorkbenchControlStrip />

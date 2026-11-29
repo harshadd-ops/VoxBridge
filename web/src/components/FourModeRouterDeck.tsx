@@ -53,7 +53,7 @@ export function FourModeRouterDeck({
               </span>
               <span className="font-semibold text-[var(--green-600)]">0B Egress</span>
             </div>
-            <h3 className="text-sm font-semibold text-ink">privacyVaultModel</h3>
+            <h3 className="text-sm font-semibold text-ink">1. Privacy Scrubbing (privacyVaultModel)</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-3)]">
               Scrubs faces/Rx labels &amp; classifies{" "}
               <code className="t-mono text-[var(--ink-2)]">smilingProbability</code> affect locally.
@@ -79,7 +79,7 @@ export function FourModeRouterDeck({
               </span>
               <span className="font-semibold text-[var(--green-600)]">&lt;140ms · $0.00</span>
             </div>
-            <h3 className="text-sm font-semibold text-ink">edgeReflexModel</h3>
+            <h3 className="text-sm font-semibold text-ink">2. Instant 4-Tile Reflex (edgeReflexModel)</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-2)]">
               Multimodal <code className="t-mono text-ink">image/jpeg</code> + text → 4 JSON AAC tiles
               &amp; 9,216-token SLP therapy board builder.
@@ -104,7 +104,7 @@ export function FourModeRouterDeck({
               </span>
               <span className="font-semibold text-[var(--indigo-800)]">Indic + Fallback</span>
             </div>
-            <h3 className="text-sm font-semibold text-ink">multilingualResilientModel</h3>
+            <h3 className="text-sm font-semibold text-ink">3. Multilingual Speech (multilingualResilientModel)</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-3)]">
               Hindi, Marathi, Spanish &amp; Finnish expansion via{" "}
               <code className="t-mono text-[var(--ink-2)]">gemini-3.8-flash</code> with offline Nano 4
@@ -130,7 +130,7 @@ export function FourModeRouterDeck({
               </span>
               <span className="font-semibold text-[var(--yellow-700)]">Maps + Gemini TTS</span>
             </div>
-            <h3 className="text-sm font-semibold text-ink">groundedOracleModel</h3>
+            <h3 className="text-sm font-semibold text-ink">4. Maps + Expressive TTS (groundedOracleModel)</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-3)]">
               Google Maps Grounding +{" "}
               <code className="t-mono text-[var(--ink-2)]">gemini-3.8-flash-tts</code> expressive voice

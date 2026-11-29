@@ -1,6 +1,7 @@
 import React from "react";
 import { useVoxBridge } from "@/context/VoxBridgeContext";
 import { WorkbenchControlStrip } from "@/components/layout/WorkbenchControlStrip";
+import { JudgeGuideBanner } from "@/components/layout/JudgeGuideBanner";
 import { SectionHeader } from "@/components/layout/Section";
 import { SlpBoardBuilderPanel } from "@/components/SlpBoardBuilderPanel";
 import { PhoneMockup } from "@/components/mockups/PhoneMockup";
@@ -25,10 +26,22 @@ export function SlpStudioPage() {
       <div className="container-x flex flex-col gap-6">
         <SectionHeader
           id="slp-studio-heading"
-          eyebrow="Chrome 139+ Exclusive · 9,216 Tokens"
+          eyebrow="Step 03 · Chrome 139+ Exclusive (9,216 Tokens)"
           title="SLP Therapy Board Studio"
-          subtitle="Author personalized 8-tile aphasia rehabilitation boards on Desktop Chrome at $0.00 and sync them live to the patient's Android QuickChatManager."
+          subtitle="Speech-Language Pathologists author custom 8-tile rehab boards on Desktop Chrome at $0.00 and push them live to the patient's Android QuickChat screen."
           align="start"
+        />
+
+        <JudgeGuideBanner
+          stepNumber="STEP 03 OF 04"
+          roleLabel="Used by Speech-Language Pathologists (SLP)"
+          summary="Desktop Chrome 139+ gives 2.3× more local context (9,216 tokens) than Android AICore (4,000 tokens). Clinicians build rich therapy boards here for free and push them to the patient's bedside phone."
+          steps={[
+            { step: "01", label: "Edit the Scenario Title or Clinical Goal prompt (e.g., Post-stroke swallowing & medication)." },
+            { step: "02", label: "Click Generate 8-Tile Rehab Board & Sync to build the tiles and inspect the token budget bar." },
+            { step: "03", label: "Click any generated tile to hear it spoken, and see how it lays out on the Android preview." }
+          ]}
+          nextRoute={{ to: "/telemetry", label: "Next: Step 04 Telemetry & Proof" }}
         />
 
         <WorkbenchControlStrip />

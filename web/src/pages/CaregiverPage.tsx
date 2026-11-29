@@ -3,6 +3,7 @@ import { AudioLines, Play } from "lucide-react";
 import { useVoxBridge } from "@/context/VoxBridgeContext";
 import { speakPhraseAloud } from "@/lib/hybridAi";
 import { WorkbenchControlStrip } from "@/components/layout/WorkbenchControlStrip";
+import { JudgeGuideBanner } from "@/components/layout/JudgeGuideBanner";
 import { SectionHeader } from "@/components/layout/Section";
 import { CaregiverYesNoPanel } from "@/components/CaregiverYesNoPanel";
 
@@ -26,10 +27,22 @@ export function CaregiverPage() {
       <div className="container-x flex flex-col gap-6">
         <SectionHeader
           id="caregiver-heading"
-          eyebrow="Real-Time Bedside Loop"
+          eyebrow="Step 02 · Real-Time Bedside Loop"
           title="Caregiver Yes/No & Utterance Monitor"
-          subtitle="Send live Yes/No prompts straight to the patient's Android eye-gaze YesNoOverlay and monitor spoken replies, lexicon growth, and dwell speeds."
+          subtitle="Send quick Yes/No questions straight to the patient's Android eye-gaze screen and watch everything they speak appear here in real time."
           align="start"
+        />
+
+        <JudgeGuideBanner
+          stepNumber="STEP 02 OF 04"
+          roleLabel="Used by Family Caregiver & Bedside Nurse"
+          summary="When a patient is resting or across the room, a caregiver sends a quick Yes/No check-in from Chrome. The Android phone pops up a high-contrast Yes/No eye-gaze overlay and streams the answer back over Cloud Firestore."
+          steps={[
+            { step: "01", label: "Pick a preset question (or type your own) and click Dispatch Live Prompt." },
+            { step: "02", label: "Without an Android phone nearby, click Gaze YES or Gaze NO to simulate the patient looking at an answer." },
+            { step: "03", label: "Watch the right panel for live patient utterances synced from Scene Lab or Android." }
+          ]}
+          nextRoute={{ to: "/slp-studio", label: "Next: Step 03 SLP Studio" }}
         />
 
         <WorkbenchControlStrip />

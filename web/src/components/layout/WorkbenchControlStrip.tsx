@@ -54,6 +54,17 @@ export const WorkbenchControlStrip: React.FC = () => {
       className="card-s mb-6 overflow-hidden border-[var(--hairline-strong)] bg-[var(--card)]"
     >
       <div className="flex flex-col gap-4 p-4 md:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--hairline)] pb-2.5 text-[11px] text-[var(--ink-3)]">
+          <span>
+            <strong className="text-[var(--ink-2)]">Device Pairing:</strong> Enter the 6-char Room Code shown on the Android app (default{" "}
+            <code className="font-mono text-[var(--indigo-800)]">VOX26A</code>) to sync live.
+          </span>
+          <span>
+            <strong className="text-[var(--ink-2)]">Judge Simulator:</strong> Toggle{" "}
+            <em>Offline Airplane</em> or <em>Force ON_DEVICE / IN_CLOUD</em> to inspect hybrid routing without turning off Wi-Fi.
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-12">
           {/* 6-Char Room Code Pairing */}
           <div className="lg:col-span-3">

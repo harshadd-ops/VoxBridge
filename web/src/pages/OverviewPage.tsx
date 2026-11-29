@@ -31,43 +31,43 @@ const launchpadBackground = [
 const WORKBENCH_DIRECTORY = [
   {
     id: "context-ai",
-    badge: "M-01 & M-02",
-    title: "Multimodal Scene Lab",
+    badge: "Step 01 · Hybrid Vision",
+    title: "1. Multimodal Scene Lab",
     description:
-      "Test 1-click normalized JPEG scenes, scrub PII on-device with M-01 Privacy Vault, and synthesize 4 tactile AAC tiles in under 140ms.",
-    cta: "Open Scene Lab",
+      "Pick a sample bedside photo (Pharmacy, Transit, Hospital, Dinner), run modes M-01 to M-04, and watch the top status bar switch between On-Device ($0, 0B PII) and Cloud.",
+    cta: "Try Scene Lab",
     to: "/scene-lab",
     size: "large" as const,
-    detail: "0B Raw PII egress · 4 sample clinical & daily-life scenes"
+    detail: "Best place for judges to test all 4 Firebase AI Logic modes in 30 seconds"
   },
   {
     id: "nurses",
-    badge: "Live Room Sync",
-    title: "Caregiver Yes/No Loop",
+    badge: "Step 02 · Live Android Sync",
+    title: "2. Caregiver Yes/No Loop",
     description:
-      "Dispatch urgent bedside Yes/No prompts to Android YesNoOverlay and monitor live patient utterances and dwell trials.",
-    cta: "Open Caregiver Loop",
+      "Send a Yes/No check-in question from Chrome to the patient's Android phone (YesNoOverlay) and watch Gaze YES / Gaze NO answers sync back live.",
+    cta: "Try Caregiver Loop",
     to: "/caregiver",
     size: "large" as const,
-    detail: "Sub-second Firestore snapshot sync across rooms"
+    detail: "Real-time Firestore sync across Room VOX26A"
   },
   {
     id: "languages",
-    badge: "9,216 Tokens",
-    title: "SLP Therapy Studio",
+    badge: "Step 03 · 9,216 Tokens",
+    title: "3. SLP Therapy Studio",
     description:
-      "Build personalized 8-tile rehab boards on Desktop Chrome 139+ (2.3× Android context) and push to QuickChatManager.",
-    cta: "Open SLP Studio",
+      "Generate a personalized 8-tile speech board in Chrome (using Chrome's 9,216-token context window) and push it straight to the Android Quick Chat screen.",
+    cta: "Try SLP Studio",
     to: "/slp-studio",
     size: "small" as const
   },
   {
     id: "privacy",
-    badge: "FinOps Audit",
-    title: "Hybrid Telemetry Ledger",
+    badge: "Step 04 · FinOps & Security",
+    title: "4. Hybrid Telemetry & App Check",
     description:
-      "Inspect every ON_DEVICE vs. IN_CLOUD call, p50 latency, cost saved, and 0B PII proof across Android and Chrome.",
-    cta: "Open Telemetry",
+      "Verify the live Firestore log of On-Device vs. Cloud calls, cost savings ($0.00 local), 0B raw PII egress, and live ReCaptchaEnterpriseProvider App Check status.",
+    cta: "Inspect Telemetry",
     to: "/telemetry",
     size: "small" as const
   }
@@ -147,10 +147,10 @@ export function OverviewPage() {
           />
 
           <Reveal delay={0.35}>
-            <p className="mx-auto mt-4 max-w-[40rem] text-[16px] leading-[1.75] text-[var(--ink-2)] md:text-[20px]">
+            <p className="mx-auto mt-4 max-w-[42rem] text-[16px] leading-[1.75] text-[var(--ink-2)] md:text-[20px]">
               {lang === "mr"
                 ? "ऑन-डिव्हाइस Gemini Nano 4, Chrome 139+ SLP स्टुडिओ आणि अँड्रॉइड आय-गेझ कम्युनिकेटर यांचे सुरक्षित रिअल-टाइम संकलन."
-                : "Split-brain Firebase AI Logic pairs private on-device Gemini Nano 4 vision with Chrome 139+ 9,216-token SLP therapy boards and live Android eye-gaze sync."}
+                : "Non-speaking patients lose their voice when AAC boards take 5+ seconds or Wi-Fi drops. VoxBridge pairs the patient's eye-gaze Android phone with this Chrome Caregiver & Speech Therapist workspace using on-device Gemini Nano 4 and cloud Gemini 3.8."}
             </p>
           </Reveal>
 
@@ -281,8 +281,9 @@ export function OverviewPage() {
                 </h3>
 
                 <p className="mt-3 max-w-xl text-[15px] leading-[1.65] text-[#C9D5FF] md:text-[16px]">
-                  {nanoAvailability.statusText}. Warm local weights for 0B PII scene scrubbing,
-                  &lt;140ms AAC tile prediction, and 9,216-token SLP therapy board generation.
+                  {nanoAvailability.available
+                    ? `${nanoAvailability.statusText}. Warm local weights for 0B PII scene scrubbing, <140ms AAC tile prediction, and 9,216-token SLP board generation.`
+                    : "Works on any browser: if Chrome 139+ local Gemini Nano 4 weights (22 GB disk) are not enabled on this machine, VoxBridge automatically routes to Firebase Cloud (gemini-3.8-flash) or lets you test Airplane Mode via the Replay Bar in Scene Lab."}
                 </p>
 
                 {/* Progress + 3-stat strip */}
@@ -410,9 +411,9 @@ export function OverviewPage() {
       <Section id="workbench-directory" labelledBy="directory-heading">
         <SectionHeader
           id="directory-heading"
-          eyebrow="Four Focused Workbenches"
-          title="Every clinical workflow in its own dedicated space."
-          subtitle="Navigate cleanly between multimodal vision testing, live bedside Yes/No loops, SLP board authoring, and hybrid FinOps telemetry."
+          eyebrow="Judge 60-Second Guided Tour"
+          title="How to try VoxBridge in four simple steps."
+          subtitle="This website is the Caregiver & Speech Therapist companion to our Android eye-gaze app. Follow Steps 01 → 04 below to test hybrid AI, live sync, and security proof."
         />
 
         <RevealGroup
