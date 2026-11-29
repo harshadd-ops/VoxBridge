@@ -50,4 +50,8 @@
     <color name="vk_warning">#D2694F</color>
     <color name="vk_emergency">#C62828</color>
     <color name="vk_on_emergency">#FFF8F5</color>
+
+    <!-- Hybrid AI Provenance HUD (>= 4.5:1 against vk_surface #FAF8F1) -->
+    <color name="vk_hud_on_device">@color/vk_chrome</color>
+    <color name="vk_hud_in_cloud">@color/vk_accent</color>
 </resources>

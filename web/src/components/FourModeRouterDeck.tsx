@@ -1,5 +1,6 @@
 import React from "react";
 import { Globe, Layers, Lock, MapPin, Zap } from "lucide-react";
+import { CornerMotif } from "@/components/brand/Ornaments";
 
 export interface FourModeRouterDeckProps {
   lastOperationText: string;
@@ -15,126 +16,133 @@ export function FourModeRouterDeck({
   return (
     <section
       aria-label="4-Mode Firebase AI Logic Router Deck"
-      className="bg-[#111827] border border-slate-800 rounded-xl p-4"
+      className="card-s surface-lg p-5 md:p-7"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-emerald-400" />
-            4-Mode Firebase AI Logic Split-Brain Router (Stateless Single-Turn{" "}
-            <code className="text-emerald-300">generateContent()</code>)
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div className="max-w-3xl">
+          <h2 className="t-title flex items-center gap-2 text-ink">
+            <Layers className="h-4 w-4 shrink-0 text-[var(--indigo-600)]" />
+            <span>
+              4-Mode Firebase AI Logic Split-Brain Router (Stateless Single-Turn{" "}
+              <code className="t-mono rounded bg-[var(--bg-2)] px-1.5 py-0.5 text-[var(--indigo-800)]">
+                generateContent()
+              </code>
+              )
+            </span>
           </h2>
-          <p className="text-xs text-slate-400">
-            Click any mode below to test its cached `GenerativeModel` instance directly and inspect live provenance in the HUD. Last operation:{" "}
-            <span className="text-emerald-300 font-mono">{lastOperationText}</span>
+          <p className="t-caption mt-1.5">
+            Click any mode below to test its cached <code className="t-mono">GenerativeModel</code>{" "}
+            instance directly and inspect live provenance in the HUD. Last operation:{" "}
+            <span className="t-mono font-medium text-[var(--indigo-800)]">{lastOperationText}</span>
           </p>
         </div>
-        <div className="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1 rounded border border-slate-800">
+        <div className="chip-s chip-neutral t-mono shrink-0">
           Compacted Rolling State (&le;150 tokens):{" "}
-          <span className="text-emerald-300">{compactedStateLength} chars</span>
+          <span className="font-semibold text-[var(--indigo-800)]">{compactedStateLength} chars</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {/* M-01 ONLY_ON_DEVICE */}
-        <div className="p-3.5 rounded-lg bg-slate-900/90 border border-emerald-500/30 flex flex-col justify-between gap-2">
-          <div>
-            <div className="flex items-center justify-between text-xs font-mono mb-1">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">
+        <div className="card-s is-interactive group relative flex flex-col justify-between gap-3 overflow-hidden p-4">
+          <CornerMotif variant={0} />
+          <div className="relative z-10 pr-6">
+            <div className="mb-2.5 flex flex-col items-start gap-1.5 font-mono text-[11px]">
+              <span className="whitespace-nowrap rounded-full border border-[var(--green-200)] bg-[var(--green-50)] px-2.5 py-0.5 font-semibold text-[var(--green-600)]">
                 M-01 · ONLY_ON_DEVICE
               </span>
-              <span className="text-emerald-400">0B Egress</span>
+              <span className="font-semibold text-[var(--green-600)]">0B Egress</span>
             </div>
-            <h3 className="font-semibold text-sm text-slate-100">
-              privacyVaultModel
-            </h3>
-            <p className="text-xs text-slate-400 mt-1">
+            <h3 className="text-sm font-semibold text-ink">privacyVaultModel</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-3)]">
               Scrubs faces/Rx labels &amp; classifies{" "}
-              <code>smilingProbability</code> affect locally. Never falls back to cloud.
+              <code className="t-mono text-[var(--ink-2)]">smilingProbability</code> affect locally.
+              Never falls back to cloud.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onTriggerMode("M-01")}
-            className="mt-2 w-full py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+            className="relative z-10 mt-1 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[var(--green-200)] bg-[var(--green-50)] px-3 py-2 text-xs font-semibold text-[var(--green-600)] transition-colors hover:brightness-95"
           >
-            <Lock className="w-3.5 h-3.5" /> Run M-01 Privacy Vault
+            <Lock className="h-3.5 w-3.5" /> Run M-01 Privacy Vault
           </button>
         </div>
 
         {/* M-02 PREFER_ON_DEVICE */}
-        <div className="p-3.5 rounded-lg bg-slate-900/90 border border-emerald-500/30 flex flex-col justify-between gap-2">
-          <div>
-            <div className="flex items-center justify-between text-xs font-mono mb-1">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">
+        <div className="card-s card-featured is-interactive group relative flex flex-col justify-between gap-3 overflow-hidden p-4">
+          <CornerMotif variant={1} featured />
+          <div className="relative z-10 pr-6">
+            <div className="mb-2.5 flex flex-col items-start gap-1.5 font-mono text-[11px]">
+              <span className="whitespace-nowrap rounded-full border border-[var(--green-200)] bg-[var(--green-50)] px-2.5 py-0.5 font-semibold text-[var(--green-600)]">
                 M-02 · PREFER_ON_DEVICE
               </span>
-              <span className="text-emerald-400">&lt;140ms · $0.00</span>
+              <span className="font-semibold text-[var(--green-600)]">&lt;140ms · $0.00</span>
             </div>
-            <h3 className="font-semibold text-sm text-slate-100">
-              edgeReflexModel
-            </h3>
-            <p className="text-xs text-slate-400 mt-1">
-              Multimodal <code>image/jpeg</code> + text → 4 JSON AAC tiles &amp; 9,216-token SLP therapy board builder.
+            <h3 className="text-sm font-semibold text-ink">edgeReflexModel</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-2)]">
+              Multimodal <code className="t-mono text-ink">image/jpeg</code> + text → 4 JSON AAC tiles
+              &amp; 9,216-token SLP therapy board builder.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onTriggerMode("M-02")}
-            className="mt-2 w-full py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+            className="relative z-10 mt-1 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--orange)] px-3 py-2 text-xs font-semibold text-[#1D1D1F] shadow-xs transition-all hover:brightness-95"
           >
-            <Zap className="w-3.5 h-3.5" /> Run M-02 Edge Reflex
+            <Zap className="h-3.5 w-3.5" /> Run M-02 Edge Reflex
           </button>
         </div>
 
         {/* M-03 PREFER_IN_CLOUD */}
-        <div className="p-3.5 rounded-lg bg-slate-900/90 border border-sky-500/30 flex flex-col justify-between gap-2">
-          <div>
-            <div className="flex items-center justify-between text-xs font-mono mb-1">
-              <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">
+        <div className="card-s is-interactive group relative flex flex-col justify-between gap-3 overflow-hidden p-4">
+          <CornerMotif variant={2} />
+          <div className="relative z-10 pr-6">
+            <div className="mb-2.5 flex flex-col items-start gap-1.5 font-mono text-[11px]">
+              <span className="whitespace-nowrap rounded-full border border-[var(--indigo-200)] bg-[var(--indigo-50)] px-2.5 py-0.5 font-semibold text-[var(--indigo-800)]">
                 M-03 · PREFER_IN_CLOUD
               </span>
-              <span className="text-sky-400">Indic + Offline Fallback</span>
+              <span className="font-semibold text-[var(--indigo-800)]">Indic + Fallback</span>
             </div>
-            <h3 className="font-semibold text-sm text-slate-100">
-              multilingualResilientModel
-            </h3>
-            <p className="text-xs text-slate-400 mt-1">
+            <h3 className="text-sm font-semibold text-ink">multilingualResilientModel</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-3)]">
               Hindi, Marathi, Spanish &amp; Finnish expansion via{" "}
-              <code>gemini-3.8-flash</code> with offline Nano 4 fallback.
+              <code className="t-mono text-[var(--ink-2)]">gemini-3.8-flash</code> with offline Nano 4
+              fallback.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onTriggerMode("M-03")}
-            className="mt-2 w-full py-2 px-3 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+            className="relative z-10 mt-1 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[var(--indigo-200)] bg-[var(--indigo-50)] px-3 py-2 text-xs font-semibold text-[var(--indigo-800)] transition-colors hover:bg-[var(--indigo-100)]"
           >
-            <Globe className="w-3.5 h-3.5" /> Run M-03 Multilingual
+            <Globe className="h-3.5 w-3.5" /> Run M-03 Multilingual
           </button>
         </div>
 
         {/* M-04 ONLY_IN_CLOUD */}
-        <div className="p-3.5 rounded-lg bg-slate-900/90 border border-amber-500/30 flex flex-col justify-between gap-2">
-          <div>
-            <div className="flex items-center justify-between text-xs font-mono mb-1">
-              <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">
+        <div className="card-s is-interactive group relative flex flex-col justify-between gap-3 overflow-hidden p-4">
+          <CornerMotif variant={4} />
+          <div className="relative z-10 pr-6">
+            <div className="mb-2.5 flex flex-col items-start gap-1.5 font-mono text-[11px]">
+              <span className="whitespace-nowrap rounded-full border border-[var(--yellow-200)] bg-[var(--yellow-50)] px-2.5 py-0.5 font-semibold text-[var(--yellow-700)]">
                 M-04 · ONLY_IN_CLOUD
               </span>
-              <span className="text-amber-300">Maps + Gemini TTS</span>
+              <span className="font-semibold text-[var(--yellow-700)]">Maps + Gemini TTS</span>
             </div>
-            <h3 className="font-semibold text-sm text-slate-100">
-              groundedOracleModel
-            </h3>
-            <p className="text-xs text-slate-400 mt-1">
-              Google Maps Grounding + <code>gemini-3.8-flash-tts</code> expressive voice with Web Speech fallback.
+            <h3 className="text-sm font-semibold text-ink">groundedOracleModel</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-3)]">
+              Google Maps Grounding +{" "}
+              <code className="t-mono text-[var(--ink-2)]">gemini-3.8-flash-tts</code> expressive voice
+              with Web Speech fallback.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onTriggerMode("M-04")}
-            className="mt-2 w-full py-2 px-3 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+            className="relative z-10 mt-1 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[var(--yellow-200)] bg-[var(--yellow-50)] px-3 py-2 text-xs font-semibold text-[var(--yellow-700)] transition-colors hover:brightness-95"
           >
-            <MapPin className="w-3.5 h-3.5" /> Run M-04 Maps + TTS
+            <MapPin className="h-3.5 w-3.5" /> Run M-04 Maps + TTS
           </button>
         </div>
       </div>

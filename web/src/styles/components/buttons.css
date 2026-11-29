@@ -1,0 +1,99 @@
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 48px;
+    padding-inline: 1.5rem;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: -0.005em;
+    transition:
+      transform 160ms var(--ease-cw),
+      box-shadow 220ms var(--ease-cw);
+  }
+
+  /* Hover tint: a fading overlay instead of swapping gradients (gradients can't interpolate) */
+  .btn-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 220ms var(--ease-cw);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .btn-hero:hover::before {
+      opacity: 0.06;
+    }
+  }
+
+  .btn-hero:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+
+  .btn-hero:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .btn-hero-filled {
+    color: #ffffff;
+    background: linear-gradient(to bottom, #3a3f5c, #1e2033);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-hero-outline {
+    color: var(--ink);
+    background: linear-gradient(to bottom, #ffffff, #f0f1f5);
+    box-shadow: inset 0 0 0 1px rgba(30, 32, 51, 0.14);
+  }
+
+  .dark .btn-hero-filled {
+    color: #0c0c0f;
+    background: linear-gradient(to bottom, #ffffff, #d8dcef);
+  }
+
+  .dark .btn-hero-outline {
+    color: var(--ink);
+    background: linear-gradient(to bottom, #1d1d23, #141418);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  /* Cursor-following spotlight (set --gx/--gy from JS) */
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle 80px at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.18), transparent);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-cw);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .spotlight:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .btn-hero .arrow {
+    display: inline-block;
+    transition: transform 220ms var(--ease-cw);
+  }
+
+  @media (hover: hover) {
+    .btn-hero:hover .arrow {
+      transform: translateX(2px);
+    }
+  }
+}

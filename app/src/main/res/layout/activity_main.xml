@@ -114,23 +114,27 @@
     <LinearLayout
         android:id="@+id/hybridProvenanceBar"
         android:layout_width="match_parent"
-        android:layout_height="32dp"
-        android:background="#121A24"
+        android:layout_height="wrap_content"
+        android:minHeight="36dp"
+        android:background="@color/vk_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp">
+        android:paddingStart="@dimen/vk_screen_margin"
+        android:paddingEnd="@dimen/vk_screen_margin"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
 
         <TextView
             android:id="@+id/hybridProvenanceHud"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_marginEnd="@dimen/vk_space_s"
             android:ellipsize="end"
             android:fontFamily="monospace"
             android:maxLines="1"
             android:text="@string/HybridHud_Default"
-            android:textColor="#86EFAC"
+            android:textColor="@color/vk_hud_on_device"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -138,13 +142,18 @@
             android:id="@+id/oracleButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/vk_space_s"
+            android:background="@drawable/bg_hud_pill_accent"
             android:clickable="true"
             android:focusable="true"
             android:fontFamily="monospace"
+            android:gravity="center"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
             android:text="@string/Oracle_TopBarTitle"
-            android:textColor="#FCD34D"
+            android:textColor="@color/vk_on_chrome"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -152,15 +161,26 @@
             android:id="@+id/roomCodeHud"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_hud_pill"
             android:clickable="true"
             android:focusable="true"
             android:fontFamily="monospace"
-            android:paddingStart="12dp"
-            android:textColor="#93C5FD"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/vk_badge_ink"
             android:textSize="12sp"
             android:textStyle="bold"
             tools:text="ROOM: VOX26A" />
     </LinearLayout>
+
+    <View
+        android:id="@+id/hybridProvenanceDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/vk_track" />
 
     <LinearLayout
         android:id="@+id/typingTestBar"

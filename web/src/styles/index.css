@@ -1,0 +1,29 @@
+/* Tailwind CSS v4 - Must be first */
+@import "tailwindcss";
+
+/* HeroUI v3 styles - Must be immediately after Tailwind */
+@import "@heroui/styles";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens: colour, type, radius, shadow, easing (light, dark, Marathi) */
+@import "./tokens.css";
+
+/* Element defaults */
+@import "./base.css";
+
+/* Component classes, one file per concern */
+@import "./components/layout.css";
+@import "./components/typography.css";
+@import "./components/surfaces.css";
+@import "./components/light.css";
+@import "./components/buttons.css";
+@import "./components/chips.css";
+@import "./components/nav.css";
+@import "./components/heroui.css";
+
+/* Focus, skip link, contrast and transparency preferences */
+@import "./a11y.css";
+
+/* Keyframes, marquees and reduced-motion overrides */
+@import "./animations.css";

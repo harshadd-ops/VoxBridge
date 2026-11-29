@@ -1,5 +1,5 @@
 # `VoxBridge` Repository & Documentation Map (`MAP.md`)
-> Project: VoxBridge (`#BuildHybridAI 2026`) · Owner: Lead Architect · Status: Complete v0.1 · Last updated: 2026-11-27
+> Project: VoxBridge (`#BuildHybridAI 2026`) · Owner: Lead Architect · Status: Complete v0.1 · Last updated: 2026-11-29
 > Related: [README.md](./README.md) · [CLAUDE.md](./CLAUDE.md) · [AGENTS.md](./AGENTS.md) · [PROJECT_BRIEF.md](./docs/00-overview/PROJECT_BRIEF.md)
 
 Welcome to **`VoxBridge`**—the scene- and gaze-aware hybrid AI Augmentative and Alternative Communication (AAC) and Speech-Language Pathology (SLP) ecosystem built on **Firebase AI Logic** across **Android (`AICore` Gemini Nano 4)** and **Desktop Chrome 139+ (`window.LanguageModel` Gemini Nano 4)**, synchronized via **Cloud Firestore Offline Persistence**.
@@ -75,12 +75,15 @@ VoxBridge/
 │       │       └── PersonalLexicon.kt         # Personalized user vocabulary & recency/frequency ranker (E-05)
 │       └── test/java/com/demo/opencv/         # 39+ JVM unit test suites (311+ passing baseline + new hybrid AI & clinical tests)
 │
-├── web/                                       # Chrome 139+ SLP & Caregiver Web Workbench (React 19 + TS + Vite + Tailwind + firebase/ai)
-│   ├── package.json                           # Web dependencies (firebase v12.5.0+/v13+, react 19, lucide-react, vitest)
+├── web/                                       # Chrome 139+ SLP & Caregiver Web Workbench (React 19 + HeroUI v3 + Vakyam Design System + firebase/ai)
+│   ├── package.json                           # Web dependencies (firebase v13+, react 19, react-router-dom, @heroui/react, motion, vitest)
 │   └── src/
+│       ├── context/VoxBridgeContext.tsx       # Shared Firebase, Firestore offline sync, 4-mode AI & FinOps state across all 6 routes
 │       ├── lib/firebase.ts                    # Web Firebase init, ReCaptchaEnterpriseProvider App Check, persistentLocalCache & Remote Config
-│       ├── services/hybridAiEngine.ts         # Web 4-mode firebase/ai router, user-gesture initializeDeviceModel() & 9,216-token board generator
-│       └── App.tsx                            # Synchronized SLP Therapy Board Studio, Caregiver Yes/No Loop, Replay Bar & Live FinOps HUD
+│       ├── lib/hybridAi.ts                    # Web 4-mode firebase/ai router, user-gesture initializeDeviceModel() & 9,216-token board generator
+│       ├── pages/                             # 6 dedicated pages: OverviewPage, SceneLabPage, CaregiverPage, SlpStudioPage, TelemetryPage, ArchitecturePage
+│       ├── components/                        # Vakyam Navbar, Footer, WorkbenchControlStrip, IrisMark, PhoneMockup, KeyboardDemo & 5 workbench panels
+│       └── App.tsx                            # Multi-page router shell wrapping VoxBridgeProvider, Navbar, Routes & Footer
 │
 └── docs/                                      # Complete `/bible` Company-Grade Documentation Set (55+ Files)
     ├── 00-overview/

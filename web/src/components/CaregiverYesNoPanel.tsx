@@ -1,5 +1,6 @@
 import React from "react";
 import { Send, Smartphone } from "lucide-react";
+import { trackSpotlight } from "@/lib/spotlight";
 import type { CaregiverPromptDoc } from "../lib/sync";
 
 const QUICK_CAREGIVER_QUESTIONS = [
@@ -33,45 +34,49 @@ export function CaregiverYesNoPanel({
   return (
     <section
       aria-label="Live Caregiver Yes/No Loop"
-      className="bg-[#111827] border border-slate-800 rounded-xl p-5 flex flex-col gap-4"
+      className="card-s surface-lg flex flex-col gap-5 p-5 md:p-7"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-sky-400" />
-            Live Caregiver Yes/No Loop ↔ Android <code>YesNoOverlay</code>
+          <h2 className="t-title flex items-center gap-2 text-ink">
+            <Smartphone className="h-4 w-4 shrink-0 text-[var(--indigo-600)]" />
+            <span>
+              Live Caregiver Yes/No Loop ↔ Android{" "}
+              <code className="t-mono rounded bg-[var(--bg-2)] px-1.5 py-0.5 text-[var(--indigo-800)]">
+                YesNoOverlay
+              </code>
+            </span>
           </h2>
-          <p className="text-xs text-slate-400">
-            Dispatches a question to <code>rooms/{roomCode}/caregiverPrompts</code> with{" "}
-            <code>status: "PENDING"</code>, triggering the Android wearer&apos;s full-screen eye-gaze{" "}
-            <code>YesNoOverlay</code>.
+          <p className="t-caption mt-1.5">
+            Dispatches a question to{" "}
+            <code className="t-mono">rooms/{roomCode}/caregiverPrompts</code> with{" "}
+            <code className="t-mono">status: "PENDING"</code>, triggering the Android wearer&apos;s
+            full-screen eye-gaze <code className="t-mono">YesNoOverlay</code>.
           </p>
         </div>
       </div>
 
       {/* Quick Question Pills */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {QUICK_CAREGIVER_QUESTIONS.map((q, idx) => (
           <button
             key={idx}
             type="button"
             onClick={() => onCaregiverQuestionChange(q)}
-            className="text-[11px] px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-left truncate max-w-full cursor-pointer"
+            className="max-w-full cursor-pointer truncate rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-2)] px-3 py-1.5 text-left text-xs text-[var(--ink-2)] transition-colors hover:border-[var(--indigo-300)] hover:bg-[var(--indigo-50)] hover:text-[var(--indigo-800)]"
           >
             {q}
           </button>
         ))}
       </div>
 
-      <form onSubmit={onSendPrompt} className="flex flex-col gap-2.5">
-        <div className="flex gap-2">
+      <form onSubmit={onSendPrompt} className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <select
             aria-label="Sender Role"
             value={senderRole}
-            onChange={(e) =>
-              onSenderRoleChange(e.target.value as "CAREGIVER" | "SLP")
-            }
-            className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono text-slate-200"
+            onChange={(e) => onSenderRoleChange(e.target.value as "CAREGIVER" | "SLP")}
+            className="rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-2)] px-3 py-2.5 font-mono text-xs text-ink focus:border-[var(--indigo-500)] focus:outline-none"
           >
             <option value="CAREGIVER">Caregiver (Ananya)</option>
             <option value="SLP">Clinician (Dr. Meera SLP)</option>
@@ -82,73 +87,79 @@ export function CaregiverYesNoPanel({
             value={caregiverQuestion}
             onChange={(e) => onCaregiverQuestionChange(e.target.value)}
             placeholder="Ask a Yes/No question for the Android wearer..."
-            className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-sky-400"
+            className="flex-1 rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg-2)] px-3.5 py-2.5 text-sm text-ink placeholder:text-[var(--ink-3)] focus:border-[var(--indigo-500)] focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="w-full py-2.5 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+          onPointerMove={trackSpotlight}
+          className="btn-hero btn-hero-filled spotlight flex w-full cursor-pointer items-center justify-center gap-2 text-sm"
         >
-          <Send className="w-3.5 h-3.5" />
-          Dispatch Live Prompt to Android YesNoOverlay (Room {roomCode})
+          <Send className="h-4 w-4" />
+          <span>Dispatch Live Prompt to Android YesNoOverlay (Room {roomCode})</span>
         </button>
       </form>
 
       {/* Active Prompts & Live Gaze Replies */}
-      <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
-        {caregiverPrompts.map((prompt) => (
-          <div
-            key={prompt.promptId}
-            className={`p-3 rounded-lg border text-xs ${
-              prompt.status === "PENDING"
-                ? "bg-amber-950/30 border-amber-500/50"
-                : prompt.response === "YES"
-                ? "bg-emerald-950/30 border-emerald-500/40"
-                : "bg-rose-950/30 border-rose-500/40"
-            }`}
-          >
-            <div className="flex items-center justify-between font-mono text-[11px] mb-1">
-              <span className="text-slate-300 font-semibold">
-                {prompt.senderRole} ·{" "}
-                {prompt.status === "PENDING"
-                  ? "⏳ PENDING EYE-GAZE DWELL"
-                  : `✅ ANSWERED: ${prompt.response}`}
-              </span>
-              {prompt.responseLatencyMs && (
-                <span className="text-slate-400">
-                  {(prompt.responseLatencyMs / 1000).toFixed(1)}s gaze reply
+      <div className="max-h-72 space-y-3 overflow-y-auto pr-1">
+        {caregiverPrompts.map((prompt) => {
+          const isPending = prompt.status === "PENDING";
+          const isYes = prompt.response === "YES";
+          const cardTone = isPending
+            ? "border-[var(--yellow-200)] bg-[var(--yellow-50)]"
+            : isYes
+              ? "border-[var(--green-200)] bg-[var(--green-50)]"
+              : "border-[var(--pink-200)] bg-[var(--pink-50)]";
+          const labelTone = isPending
+            ? "text-[var(--yellow-700)]"
+            : isYes
+              ? "text-[var(--green-600)]"
+              : "text-[var(--pink-600)]";
+
+          return (
+            <div
+              key={prompt.promptId}
+              className={`rounded-[var(--r-sm)] border p-3.5 text-xs ${cardTone}`}
+            >
+              <div className="mb-1.5 flex items-center justify-between font-mono text-[11px]">
+                <span className={`font-semibold ${labelTone}`}>
+                  {prompt.senderRole} ·{" "}
+                  {isPending ? "⏳ PENDING EYE-GAZE DWELL" : `✅ ANSWERED: ${prompt.response}`}
                 </span>
+                {prompt.responseLatencyMs && (
+                  <span className="text-[var(--ink-3)]">
+                    {(prompt.responseLatencyMs / 1000).toFixed(1)}s gaze reply
+                  </span>
+                )}
+              </div>
+              <p className="text-sm font-medium text-ink">“{prompt.questionText}”</p>
+
+              {isPending && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--yellow-200)] pt-2.5">
+                  <span className="font-mono text-[11px] font-medium text-[var(--yellow-700)]">
+                    Simulate Android Wearer Gaze Dwell:
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onAnswerPrompt(prompt, "YES")}
+                      className="cursor-pointer rounded-full border border-[var(--green-200)] bg-[var(--green-50)] px-3.5 py-1.5 font-mono text-xs font-bold text-[var(--green-600)] transition-colors hover:brightness-95"
+                    >
+                      Gaze YES
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onAnswerPrompt(prompt, "NO")}
+                      className="cursor-pointer rounded-full border border-[var(--pink-200)] bg-[var(--pink-50)] px-3.5 py-1.5 font-mono text-xs font-bold text-[var(--pink-600)] transition-colors hover:brightness-95"
+                    >
+                      Gaze NO
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
-            <p className="text-sm text-slate-100 font-medium">
-              “{prompt.questionText}”
-            </p>
-
-            {prompt.status === "PENDING" && (
-              <div className="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
-                <span className="text-[11px] text-amber-300 font-mono">
-                  Simulate Android Wearer Gaze Dwell:
-                </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onAnswerPrompt(prompt, "YES")}
-                    className="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold font-mono text-xs cursor-pointer"
-                  >
-                    Gaze YES
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onAnswerPrompt(prompt, "NO")}
-                    className="px-3 py-1 rounded bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold font-mono text-xs cursor-pointer"
-                  >
-                    Gaze NO
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

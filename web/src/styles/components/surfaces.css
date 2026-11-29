@@ -1,0 +1,48 @@
+@layer components {
+  /* ---------- Surfaces ---------- */
+  .card-s {
+    position: relative;
+    border-radius: var(--r-md);
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    transition:
+      box-shadow 250ms var(--ease-cw),
+      border-color 250ms var(--ease-cw),
+      transform 250ms var(--ease-cw);
+  }
+
+  @media (hover: hover) {
+    .card-s.is-interactive:hover {
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--hairline-strong);
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Large surfaces read thicker: layered ambient + direct shadow */
+  .surface-lg {
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-surface);
+  }
+
+  .card-featured {
+    border-color: var(--indigo-200);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, var(--indigo-200), transparent 70%),
+      radial-gradient(ellipse 55% 60% at 12% 100%, var(--indigo-100), transparent 70%),
+      radial-gradient(ellipse 55% 60% at 88% 100%, var(--indigo-100), transparent 70%),
+      linear-gradient(180deg, var(--indigo-50), var(--bg));
+  }
+
+  .hairline-t { border-top: 1px solid var(--hairline); }
+  .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+  /* Eyebrow with radial hairlines above and below */
+  .eyebrow-rule {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: radial-gradient(circle, var(--indigo-500) 0%, transparent 100%);
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,31 @@
+@layer components {
+  /* ---------- Nav ---------- */
+  .nav-layer {
+    position: absolute;
+    inset: 0;
+    background: var(--nav);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    border-bottom: 1px solid var(--hairline);
+    opacity: 0;
+    /* Material fades in place: a fast ease-out reads as instant, and nothing blurred has to move */
+    transition: opacity 220ms var(--ease-cw);
+    will-change: opacity;
+  }
+
+  .nav-layer.is-on {
+    opacity: 1;
+  }
+
+  .ticker-bar {
+    background: linear-gradient(180deg, #ffffff, var(--indigo-50));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 4px color-mix(in srgb, var(--indigo-400) 45%, transparent);
+  }
+
+  .dark .ticker-bar {
+    background: linear-gradient(180deg, #121218, var(--indigo-50));
+    box-shadow: inset 0 -1px 0 var(--hairline);
+  }
+}

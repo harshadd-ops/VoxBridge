@@ -1,0 +1,107 @@
+@layer components {
+  /* ---------- Type ---------- */
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+
+  .t-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    font-weight: 400;
+    font-size: clamp(2.75rem, 5.4vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .t-h2 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    font-weight: 450;
+    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .t-h3 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .t-title {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .t-lead {
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--ink-3);
+    text-wrap: pretty;
+  }
+
+  .t-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--indigo-900);
+  }
+
+  .t-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .t-caption {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
+
+  html[lang="mr"] :is(.t-display, .t-h2, .t-h3, .t-title) {
+    letter-spacing: 0;
+    line-height: 1.28;
+    font-weight: 600;
+  }
+
+  html[lang="mr"] .t-eyebrow {
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+  }
+
+  /* Devanagari has no monospace pairing: labels switch to Mukta with natural spacing and casing */
+  html[lang="mr"] .t-mono {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .text-ink { color: var(--ink); }
+  .text-ink-2 { color: var(--ink-2); }
+  .text-ink-3 { color: var(--ink-3); }
+  .text-indigo { color: var(--indigo-600); }
+
+  /* Ember-to-periwinkle light, used on display numerals */
+  .text-ember {
+    background: linear-gradient(100deg, var(--orange) 0%, var(--amber) 45%, var(--peri) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}

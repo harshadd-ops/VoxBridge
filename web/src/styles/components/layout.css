@@ -1,0 +1,14 @@
+@layer components {
+  /* ---------- Layout ---------- */
+  .container-x {
+    width: 88%;
+    margin-inline: auto;
+    max-width: 1400px;
+  }
+
+  @media (min-width: 768px) {
+    .container-x {
+      width: 83.3333%;
+    }
+  }
+}

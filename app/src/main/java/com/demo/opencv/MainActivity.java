@@ -125,12 +125,18 @@ public class MainActivity extends AppCompatActivity
     private TextView oracleButton;
     @Nullable private FirebaseAuth.AuthStateListener authStateListener;
     private volatile boolean isResumedForSync = false;
+    private void updateHybridHud(@NonNull FirebaseHybridAIManager.HybridInferenceResult result) {
+        if (hybridProvenanceHud == null) return;
+        hybridProvenanceHud.setText(result.formatHudBadge());
+        boolean onDevice = FirebaseHybridAIManager.SOURCE_ON_DEVICE.equals(result.getInferenceSource());
+        hybridProvenanceHud.setTextColor(ContextCompat.getColor(
+                this,
+                onDevice ? R.color.vk_hud_on_device : R.color.vk_hud_in_cloud
+        ));
+    }
+
     private final FirebaseHybridAIManager.ProvenanceListener provenanceListener = result -> mainHandler.post(() -> {
-        if (hybridProvenanceHud != null) {
-            hybridProvenanceHud.setText(result.formatHudBadge());
-            boolean onDevice = FirebaseHybridAIManager.SOURCE_ON_DEVICE.equals(result.getInferenceSource());
-            hybridProvenanceHud.setTextColor(onDevice ? 0xFF86EFAC : 0xFF93C5FD);
-        }
+        updateHybridHud(result);
         try {
             UserDataManager udm = (UserDataManager) getApplication();
             FirestoreSyncRepository.getInstance().recordHybridTelemetry(udm.getRoomCode(), result);

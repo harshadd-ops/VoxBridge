@@ -1,0 +1,63 @@
+/* ---------- Focus & a11y ---------- */
+
+*:focus-visible {
+  outline: 2px solid var(--indigo-600);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.skip-to-content {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: var(--slate);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  transition: top 200ms ease;
+}
+
+.skip-to-content:focus {
+  top: 12px;
+}
+
+/* Theme switch eases instead of flashing (added for 350ms by the theme toggle) */
+html.theme-easing,
+html.theme-easing *,
+html.theme-easing *::before,
+html.theme-easing *::after {
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    fill 300ms ease !important;
+}
+
+/* Higher contrast on request: solid hairlines and darker secondary text */
+@media (prefers-contrast: more) {
+  :root,
+  .light {
+    --ink-2: #2a2a2a;
+    --ink-3: #474747;
+    --hairline: #d4d4d4;
+    --hairline-strong: #bdbdbd;
+  }
+  .dark {
+    --ink-2: #e0e0e4;
+    --ink-3: #c2c2c8;
+    --hairline: #3a3a42;
+    --hairline-strong: #4a4a54;
+  }
+}
+
+/* Reduced transparency: nav layer becomes fully solid */
+@media (prefers-reduced-transparency: reduce) {
+  .nav-layer {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

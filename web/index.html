@@ -1,21 +1,51 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="light" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VoxBridge — Chrome 139+ SLP &amp; Caregiver Hybrid AI Workbench (#BuildHybridAI 2026)</title>
+    <title>Vakyam VoxBridge · Chrome 139+ SLP &amp; Caregiver Hybrid AI Workbench</title>
     <meta
       name="description"
-      content="VoxBridge: Scene- &amp; Gaze-Aware Speculative Hybrid AAC &amp; Neuro-Rehab Ecosystem powered by Firebase AI Logic (Gemini Nano 4 On-Device + Gemini 3.8 Flash Cloud + Cloud Firestore Offline Persistence)."
+      content="Vakyam VoxBridge: Scene- &amp; Gaze-Aware Speculative Hybrid AAC &amp; Neuro-Rehab Ecosystem powered by Firebase AI Logic (Gemini Nano 4 On-Device + Gemini 3.8 Flash Cloud + Cloud Firestore Offline Persistence)."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta name="theme-color" content="#FCFCFC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0C0F" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vakyam VoxBridge" />
+    <meta
+      property="og:title"
+      content="Vakyam VoxBridge · Chrome 139+ SLP &amp; Caregiver Hybrid AI Workbench"
     />
+    <meta
+      property="og:description"
+      content="Scene- &amp; Gaze-Aware Speculative Hybrid AAC &amp; Neuro-Rehab Ecosystem in Marathi, Hindi, English, Spanish and Finnish — powered by on-device Gemini Nano 4 and Firebase AI Logic."
+    />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="mr_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Vakyam VoxBridge · Hybrid AAC &amp; Neuro-Rehab Workbench"
+    />
+    <meta
+      name="twitter:description"
+      content="On-device Gemini Nano 4 + Firebase AI Logic hybrid AAC workbench for patients, caregivers, and SLPs."
+    />
+
+    <!-- Favicon & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Prevent flash of wrong theme or language before React mounts -->
+    <script src="/scripts/theme-init.js"></script>
   </head>
-  <body class="bg-[#0B0F17] text-[#F1F5F9] antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <body class="min-h-screen antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

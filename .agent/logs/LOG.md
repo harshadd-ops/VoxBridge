@@ -4,6 +4,18 @@
 
 ---
 
+## [2026-11-29] Vakyam UI Revamp (6-Page Web Workbench + Android HUD Alignment + Live App Check Deploy)
+
+- **Summary of Changes:**
+  - **Web UI Revamp (`VoxBridge/web/`):** Replaced the single-page dark-slate layout with the exact Vakyam design system (`tokens.css` Light/Dark/Mukta, `Fraunces Variable`, `Figtree Variable`, `DM Mono`, `@heroui/react` v3, `motion/react`, `IrisMark`, `KolamDivider`, `CornerMotif`, `PhoneMockup`, `CardArc`, `KeyboardDemo`, `GazeEyes`, `BorderBeam`, `Navbar` `.ticker-bar`, `Footer` `.text-ember`) split across 6 dedicated routes (`/`, `/scene-lab`, `/caregiver`, `/slp-studio`, `/telemetry`, `/architecture`) backed by `VoxBridgeContext`.
+  - **Android HUD Alignment (`VoxBridge/app/`):** Replaced hardcoded `#121A24` / neon colors in `activity_main.xml` and `MainActivity.java` with Vakyam Sage Paper tokens (`@color/vk_surface`, `@color/vk_track`, `@color/vk_hud_on_device`, `@color/vk_hud_in_cloud`, `bg_hud_pill.xml`, `bg_hud_pill_accent.xml`).
+  - **Verification & Live Production Deploy:**
+    - Web Vitest (`3` files, `19` tests passed) and `npm run build` (`tsc -b && vite build`, `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` compiled from gitignored `web/.env.local`).
+    - Android `:app:testDebugUnitTest :app:assembleDebug` and `:app:assembleRelease --no-daemon` (`BUILD SUCCESSFUL`).
+    - Deployed via `firebase deploy --only hosting,firestore:rules --project voxbridge-vakyam-2026` and verified all 6 live routes on `https://voxbridge-vakyam-2026.web.app` via `agent-browser` (`0` console/page errors, `ReCaptchaEnterpriseProvider active (Limited-Use Tokens enabled)`, Anonymous Auth connected).
+
+---
+
 ## [2026-11-27] Phase D.2 Completed — All 12 Tasks Passing (`TASK-1`..`TASK-12`: `passes = true`)
 
 - **Tasks Completed:** `TASK-12` (12/12 tasks in `.agent/tasks.json` now `passes = true`)

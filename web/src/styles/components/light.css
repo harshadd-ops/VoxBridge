@@ -1,0 +1,61 @@
+@layer components {
+  /* ---------- Sarvam light ---------- */
+
+  /* Giant blurred half-disc hung from the top: ember core → amber → periwinkle → mist rim */
+  .sky-arc {
+    position: absolute;
+    left: 50%;
+    top: var(--arc-top, -1000px);
+    width: var(--arc-w, 2900px);
+    height: calc(var(--arc-w, 2900px) / 2);
+    transform: translateX(-50%) scaleY(0.8);
+    transform-origin: top center;
+    border-radius: 0 0 9999px 9999px;
+    background: radial-gradient(
+      circle calc(var(--arc-w, 2900px) / 2) at 50% 0%,
+      var(--orange) 0%,
+      var(--orange) 75%,
+      var(--amber) 78%,
+      var(--peri) 80%,
+      var(--mist) 100%
+    );
+    filter: blur(61px);
+    pointer-events: none;
+  }
+
+  .halo {
+    position: absolute;
+    pointer-events: none;
+    background: radial-gradient(ellipse, var(--peri) 0%, #d5e2ff 40%, transparent 70%);
+    filter: blur(100px);
+    opacity: 0.4;
+  }
+
+  .dark .halo {
+    opacity: 0.18;
+  }
+
+  /* Indigo light band behind product stages */
+  .glow-band {
+    position: absolute;
+    left: -10vw;
+    right: -10vw;
+    height: 220px;
+    background: linear-gradient(180deg, #c7d2fe, #a5b4fc 30%, #818cf8 50%, #a5b4fc 70%, #c7d2fe);
+    filter: blur(80px);
+    transform: scaleY(1.2);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .dark .glow-band {
+    opacity: 0.22;
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
