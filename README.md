@@ -25,6 +25,7 @@
 ## Quick Navigation for `#BuildHybridAI 2026` Judges
 
 - **Live Chrome 139+ SLP & Caregiver Workbench (Firebase Hosting):** [**https://voxbridge-vakyam-2026.web.app**](https://voxbridge-vakyam-2026.web.app) *(Includes 1-Click **Simulated Offline/Online Replay Bar** & **4 Multimodal Sample Scenes** so any judge laptop can test all 4 hybrid modes immediately—even without Chrome 139 flags or 22 GB free disk space!)*
+- **Android Pocket Communicator APK (GitHub Release `v0.1.0`):** [**Download `VoxBridge-v0.1.0-android.apk`**](https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk) ([All Releases](https://github.com/harshadd-ops/VoxBridge/releases/tag/v0.1.0)) *(Android 8.0+ / API 26+. Runs `ONLY_ON_DEVICE`, `PREFER_ON_DEVICE`, and Firestore room sync immediately; for cloud fallback calls on a sideloaded debug build, register the Logcat `DebugAppCheckProvider` UUID per Section 4 below.)*
 - **Master Repository & Documentation Index:** [`MAP.md`](./MAP.md) · [`DEVPOST_SUBMISSION.md`](./DEVPOST_SUBMISSION.md) · [`PROJECT_BRIEF.md`](./docs/00-overview/PROJECT_BRIEF.md)
 - **Jump To:**
   1. [Transparent Attribution: Pre-Existing `Vakyam` Foundation vs. New `#BuildHybridAI 2026` `VoxBridge` Additions](#1-transparent-attribution-pre-existing-vakyam-foundation-vs-new-buildhybridai-2026-voxbridge-additions)

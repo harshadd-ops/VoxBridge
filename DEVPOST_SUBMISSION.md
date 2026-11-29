@@ -12,7 +12,8 @@
 | **Project Name** | **VoxBridge — Scene- & Gaze-Aware Hybrid AI AAC & SLP Ecosystem** |
 | **Elevator Pitch (<= 200 chars)** | Scene- & gaze-aware hybrid AAC uniting Android AICore (`<140ms`, `$0`, `0B PII`) & Chrome 139+ SLP Workbench via 4-mode Firebase AI Logic, Firestore Offline Sync, Maps Grounding & Gemini 3.8 TTS. |
 | **Live Demo URL (Firebase Hosting)** | `https://voxbridge-vakyam-2026.web.app` *(Alternate: `https://voxbridge-vakyam-2026.firebaseapp.com` · Project ID: `voxbridge-vakyam-2026`)* |
-| **Public GitHub Repository** | *(Paste public GitHub repo URL — verify `Apache-2.0 license` is visible in the GitHub "About" widget)* |
+| **Android APK Download (GitHub Release)** | `https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk` *(Release page: `https://github.com/harshadd-ops/VoxBridge/releases/tag/v0.1.0`)* |
+| **Public GitHub Repository** | `https://github.com/harshadd-ops/VoxBridge` *(`Apache-2.0` license)* |
 | **Target Prize Categories ($13,000 Stack)** | • **Grand Prize ($10,000 + Official `firebase.blog` Feature + Firebase Team Interview)** *(Multi-Platform Android + Web/Chrome Sync)*<br>• **Best Android App ($3,000)**<br>• **Best Web/Chrome App ($3,000)** |
 | **Built With Tags** | `firebase`, `firebase-ai-logic`, `gemini-nano`, `chrome-built-in-ai`, `android`, `kotlin`, `java`, `react`, `typescript`, `cloud-firestore`, `firebase-app-check`, `firebase-remote-config`, `firebase-hosting`, `google-maps`, `gemini-tts`, `opencv`, `ml-kit` |
 
