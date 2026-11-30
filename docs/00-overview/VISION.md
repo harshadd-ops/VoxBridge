@@ -1,6 +1,6 @@
 # Vision & Strategic Thesis — VoxBridge
 > Project: VoxBridge · Owner: Strategy & Product Lead · Status: Draft v0.1 · Last updated: 2026-11-27
-> Related: [PROJECT_BRIEF](./PROJECT_BRIEF.md) · [PITCH](./PITCH.md) · [PRD](../01-product/PRD.md) · [IMPACT](../07-business/IMPACT.md)
+> Related: [PROJECT_BRIEF](./PROJECT_BRIEF.md) · [PRD](../01-product/PRD.md) · [IMPACT](../07-business/IMPACT.md)
 
 ---
 

@@ -26,7 +26,7 @@
 
 - **Live Chrome 139+ SLP & Caregiver Workbench (Firebase Hosting):** [**https://voxbridge-vakyam-2026.web.app**](https://voxbridge-vakyam-2026.web.app) *(Includes 1-Click **Simulated Offline/Online Replay Bar** & **4 Multimodal Sample Scenes** so any judge laptop can test all 4 hybrid modes immediately—even without Chrome 139 flags or 22 GB free disk space!)*
 - **Android Pocket Communicator APK (GitHub Release `v0.1.0`):** [**Download `VoxBridge-v0.1.0-android.apk`**](https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk) ([All Releases](https://github.com/harshadd-ops/VoxBridge/releases/tag/v0.1.0)) *(Android 8.0+ / API 26+. Runs `ONLY_ON_DEVICE`, `PREFER_ON_DEVICE`, and Firestore room sync immediately; for cloud fallback calls on a sideloaded debug build, register the Logcat `DebugAppCheckProvider` UUID per Section 4 below.)*
-- **Master Repository & Documentation Index (start here):** [`MAP.md`](./MAP.md) · [`DEVPOST_SUBMISSION.md`](./DEVPOST_SUBMISSION.md) · [`PROJECT_BRIEF.md`](./docs/00-overview/PROJECT_BRIEF.md)
+- **Master Repository & Documentation Index (start here):** [`MAP.md`](./MAP.md) · [`PROJECT_BRIEF.md`](./docs/00-overview/PROJECT_BRIEF.md)
 - **Jump To:**
   1. [Transparent Attribution: Pre-Existing `Vakyam` Foundation vs. New `#BuildHybridAI 2026` `VoxBridge` Additions](#1-transparent-attribution-pre-existing-vakyam-foundation-vs-new-buildhybridai-2026-voxbridge-additions)
   2. [Four-Mode Firebase AI Logic Hybrid Architecture (`F-01` .. `F-10`)](#2-four-mode-firebase-ai-logic-hybrid-architecture-f-01--f-10)
@@ -206,18 +206,18 @@ Since **November 2, 2026**, Firebase AI Logic enforces **Firebase App Check**. `
 
 ---
 
-## 6. Full `/bible` Documentation Index
+## 6. Architecture & Engineering Documentation Index
 
 See [`MAP.md`](./MAP.md) for the complete directory tree, dependency graph, and role-based reading orders:
 
-- **Overview & Pitch (`docs/00-overview/`):** [`PROJECT_BRIEF.md`](./docs/00-overview/PROJECT_BRIEF.md) · [`VISION.md`](./docs/00-overview/VISION.md) · [`PITCH.md`](./docs/00-overview/PITCH.md) · [`HACKATHON_PLAN.md`](./docs/00-overview/HACKATHON_PLAN.md)
+- **Overview (`docs/00-overview/`):** [`PROJECT_BRIEF.md`](./docs/00-overview/PROJECT_BRIEF.md) · [`VISION.md`](./docs/00-overview/VISION.md)
 - **Product (`docs/01-product/`):** [`PRD.md`](./docs/01-product/PRD.md) · [`PERSONAS.md`](./docs/01-product/PERSONAS.md) · [`USER_JOURNEYS.md`](./docs/01-product/USER_JOURNEYS.md) · [`USER_STORIES.md`](./docs/01-product/USER_STORIES.md) · [`FEATURES.md`](./docs/01-product/FEATURES.md) · [`ROADMAP.md`](./docs/01-product/ROADMAP.md) · [`METRICS.md`](./docs/01-product/METRICS.md) · [`COMPETITIVE_ANALYSIS.md`](./docs/01-product/COMPETITIVE_ANALYSIS.md)
 - **Design & Accessibility (`docs/02-design/`):** [`DESIGN_SYSTEM.md`](./docs/02-design/DESIGN_SYSTEM.md) · [`UI_SPEC.md`](./docs/02-design/UI_SPEC.md) · [`ACCESSIBILITY.md`](./docs/02-design/ACCESSIBILITY.md) · [`LOCALIZATION.md`](./docs/02-design/LOCALIZATION.md)
 - **Engineering & ADRs (`docs/03-engineering/`):** [`ARCHITECTURE.md`](./docs/03-engineering/ARCHITECTURE.md) · [`TECH_STACK.md`](./docs/03-engineering/TECH_STACK.md) · [`DATA_MODEL.md`](./docs/03-engineering/DATA_MODEL.md) · [`API_SPEC.md`](./docs/03-engineering/API_SPEC.md) · [`openapi.yaml`](./api/openapi.yaml) · [`INTEGRATIONS.md`](./docs/03-engineering/INTEGRATIONS.md) · [`FRONTEND.md`](./docs/03-engineering/FRONTEND.md) · [`BACKEND.md`](./docs/03-engineering/BACKEND.md) · [`MOBILE.md`](./docs/03-engineering/MOBILE.md) · [`TESTING.md`](./docs/03-engineering/TESTING.md) · [`PERFORMANCE.md`](./docs/03-engineering/PERFORMANCE.md) · [`ENVIRONMENT_SETUP.md`](./docs/03-engineering/ENVIRONMENT_SETUP.md) · [`adr/ADR-0001..0005`](./docs/03-engineering/adr/ADR-0001-four-mode-firebase-ai-logic.md)
 - **AI Models, Prompts & Evals (`docs/04-ai/`):** [`MODELS.md`](./docs/04-ai/MODELS.md) · [`PROMPTS.md`](./docs/04-ai/PROMPTS.md) · [`AI_EVALS.md`](./docs/04-ai/AI_EVALS.md) · [`DATA_PIPELINE.md`](./docs/04-ai/DATA_PIPELINE.md) · [`RESPONSIBLE_AI.md`](./docs/04-ai/RESPONSIBLE_AI.md)
 - **Ops, CI/CD & FinOps (`docs/05-ops/`):** [`CICD.md`](./docs/05-ops/CICD.md) · [`INFRASTRUCTURE.md`](./docs/05-ops/INFRASTRUCTURE.md) · [`DEPLOYMENT.md`](./docs/05-ops/DEPLOYMENT.md) · [`OBSERVABILITY.md`](./docs/05-ops/OBSERVABILITY.md) · [`RUNBOOK.md`](./docs/05-ops/RUNBOOK.md) · [`COST.md`](./docs/05-ops/COST.md)
 - **Security, Privacy & Compliance (`docs/06-security-compliance/`):** [`SECURITY_ARCHITECTURE.md`](./docs/06-security-compliance/SECURITY_ARCHITECTURE.md) · [`THREAT_MODEL.md`](./docs/06-security-compliance/THREAT_MODEL.md) · [`PRIVACY.md`](./docs/06-security-compliance/PRIVACY.md) · [`COMPLIANCE.md`](./docs/06-security-compliance/COMPLIANCE.md) · [`RISK_REGISTER.md`](./docs/06-security-compliance/RISK_REGISTER.md) · [`MEDICAL_DEVICE.md`](./docs/06-security-compliance/MEDICAL_DEVICE.md)
-- **Business, GTM & Project (`docs/07-business/` & `docs/08-project/`):** [`BUSINESS_MODEL.md`](./docs/07-business/BUSINESS_MODEL.md) · [`GTM.md`](./docs/07-business/GTM.md) · [`FINANCIALS.md`](./docs/07-business/FINANCIALS.md) · [`IMPACT.md`](./docs/07-business/IMPACT.md) · [`BACKLOG.md`](./docs/08-project/BACKLOG.md) · [`TEAM.md`](./docs/08-project/TEAM.md) · [`GLOSSARY.md`](./docs/08-project/GLOSSARY.md)
+- **Business, GTM & Project (`docs/07-business/` & `docs/08-project/`):** [`BUSINESS_MODEL.md`](./docs/07-business/BUSINESS_MODEL.md) · [`GTM.md`](./docs/07-business/GTM.md) · [`FINANCIALS.md`](./docs/07-business/FINANCIALS.md) · [`IMPACT.md`](./docs/07-business/IMPACT.md) · [`TEAM.md`](./docs/08-project/TEAM.md) · [`GLOSSARY.md`](./docs/08-project/GLOSSARY.md)
 
 ---
 

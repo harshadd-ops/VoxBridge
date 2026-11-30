@@ -1,6 +1,6 @@
 # Contributing to `VoxBridge` (`CONTRIBUTING.md`)
 > Project: VoxBridge · Licence: Apache-2.0 · Last updated: 2026-11-27
-> Related: [CLAUDE.md](./CLAUDE.md) · [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) · [CODING_STANDARDS.md](./docs/03-engineering/CODING_STANDARDS.md) · [GIT_WORKFLOW.md](./docs/03-engineering/GIT_WORKFLOW.md)
+> Related: [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) · [CODING_STANDARDS.md](./docs/03-engineering/CODING_STANDARDS.md) · [GIT_WORKFLOW.md](./docs/03-engineering/GIT_WORKFLOW.md)
 
 Thank you for contributing to **`VoxBridge`**—an open-source, scene- and gaze-aware hybrid AI AAC and Speech-Language Pathology ecosystem built on **Firebase AI Logic**.
 
@@ -73,9 +73,9 @@ Every Pull Request must satisfy all items in the checklist below before merge:
 
 ## 4. Definition of Done (DoD)
 
-A feature or task (`TASK-1`..`TASK-12` in `.agent/tasks.json`) is **Done** when:
+A feature or task is **Done** when:
 1. Implementation is complete on Android (`VoxBridge/app/`) and/or Web (`VoxBridge/web/`).
 2. Unit and schema validation tests are written and passing in CI (`.github/workflows/ci-voxbridge.yml`).
 3. The `F-09` Hybrid Provenance HUD accurately reflects `result.response.inferenceSource` (`ON_DEVICE` vs `IN_CLOUD`).
 4. Accessibility requirements (`>= 64dp` gaze targets, `>= 7:1` AAA contrast, offline fallback) are verified.
-5. Documentation in `docs/` and task status in `.agent/tasks.json` are updated.
+5. Documentation in `docs/` is updated.

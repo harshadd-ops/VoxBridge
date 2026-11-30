@@ -40,7 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **`F-10` Mandatory Firebase App Check Split & Remote Config Dynamic Model Governance:**
   - Split `AppCheckInstaller.kt` across `app/src/debug/` (`DebugAppCheckProviderFactory`) and `app/src/release/` (`PlayIntegrityAppCheckProviderFactory`) plus Web `ReCaptchaEnterpriseProvider` (`useLimitedUseAppCheckTokens: true`).
   - Configured **Firebase Remote Config** defaulting to `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, and `gemini-3.8-flash-tts` with zero legacy 2.5-generation strings.
-- **Complete Company-Grade `/bible` Documentation Set (`docs/00-overview` .. `docs/08-project`), `api/openapi.yaml`, `.github/workflows/ci-voxbridge.yml`, and `/ralph-loop` Task Engine (`.agent/`).**
+- **Complete Engineering & Architecture Documentation Set (`docs/00-overview` .. `docs/08-project`), `api/openapi.yaml`, and `.github/workflows/ci-voxbridge.yml`.**
 
 ### Removed
 - Purged all legacy third-party Bolna, OpenAI, Sarvam, and Plivo telephony classes and strings from the `VoxBridge/` workspace copy while preserving the untouched original `D:\Vakyam` reference repository.

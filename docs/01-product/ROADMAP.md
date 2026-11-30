@@ -1,6 +1,6 @@
 # Product Roadmap — VoxBridge
 > Project: VoxBridge · Owner: Product & GTM Lead · Status: Draft v0.1 · Last updated: 2026-11-27
-> Related: [PROJECT_BRIEF](../00-overview/PROJECT_BRIEF.md) · [VISION](../00-overview/VISION.md) · [HACKATHON_PLAN](../00-overview/HACKATHON_PLAN.md) · [GTM](../07-business/GTM.md)
+> Related: [PROJECT_BRIEF](../00-overview/PROJECT_BRIEF.md) · [VISION](../00-overview/VISION.md) · [GTM](../07-business/GTM.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # User Stories & Gherkin Acceptance Criteria — VoxBridge
 > Project: VoxBridge · Owner: Product Management · Status: Draft v0.1 · Last updated: 2026-11-27
-> Related: [PROJECT_BRIEF](../00-overview/PROJECT_BRIEF.md) · [PRD](./PRD.md) · [FEATURES](./FEATURES.md) · [BACKLOG](../08-project/BACKLOG.md)
+> Related: [PROJECT_BRIEF](../00-overview/PROJECT_BRIEF.md) · [PRD](./PRD.md) · [FEATURES](./FEATURES.md)
 
 ---
 

@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart LR
-    Commit["Git Push / PR\n(main / feat/*)"] --> Guard["Stage 1: Guardrails & Secret Scan\n- Zero gemini-2.5-* check\n- Zero startChat() check\n- OpenAPI 3.1 & .agent/ JSON check"]
+    Commit["Git Push / PR\n(main / feat/*)"] --> Guard["Stage 1: Guardrails & Secret Scan\n- Zero gemini-2.5-* check\n- Zero startChat() check\n- OpenAPI 3.1 & Governance check"]
     Guard --> Android["Stage 2A: Android CI (JDK 17)\n- :app:testDebugUnitTest (39+ suites)\n- :app:assembleDebug\n- :app:assembleRelease (AppCheck split)"]
     Guard --> Web["Stage 2B: Chrome 139+ Web CI (Node 22)\n- TypeScript tsc --noEmit\n- Vitest unit & schema evals\n- Vite production bundle build"]
     Android --> Deploy["Stage 3: Firebase Hosting Deploy\n(main branch / PR Preview Channel)"]
@@ -60,7 +60,6 @@ jobs:
           test -f LICENSE
           grep -q "Apache License" LICENSE
           test -f MAP.md
-          test -f CLAUDE.md
           test -f api/openapi.yaml
 
       - name: Enforce Zero Deprecated Model & Zero startChat() Guardrails (F-04, F-10)
@@ -73,15 +72,6 @@ jobs:
           if grep -RInE "gemini-2\.[05]" app/src/main/ web/src/ 2>/dev/null; then
             echo "ERROR: Legacy 2.x/2.5 model strings are prohibited (Dec 1, 2026 deprecation rule, F-10)."
             exit 1
-          fi
-
-      - name: Validate .agent/ Ralph Task JSON Schemas
-        run: |
-          if [ -f .agent/tasks.json ]; then
-            jq empty .agent/tasks.json
-            for f in .agent/tasks/TASK-*.json; do
-              [ -f "$f" ] && jq empty "$f"
-            done
           fi
 
   android-build-and-test:

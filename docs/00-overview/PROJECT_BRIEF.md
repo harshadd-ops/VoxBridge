@@ -1,6 +1,6 @@
 # Project Brief — VoxBridge
 > Project: VoxBridge · Owner: Architecture & Product Lead · Status: Draft v0.1 · Last updated: 2026-11-27
-> Related: [VISION](./VISION.md) · [PITCH](./PITCH.md) · [HACKATHON_PLAN](./HACKATHON_PLAN.md) · [PRD](../01-product/PRD.md) · [ARCHITECTURE](../03-engineering/ARCHITECTURE.md)
+> Related: [VISION](./VISION.md) · [PRD](../01-product/PRD.md) · [ARCHITECTURE](../03-engineering/ARCHITECTURE.md)
 
 ---
 

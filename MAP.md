@@ -1,10 +1,10 @@
 # `VoxBridge` Repository & Documentation Map (`MAP.md`)
-> Project: VoxBridge (`#BuildHybridAI 2026`) · Owner: Lead Architect · Status: Complete v0.1 · Last updated: 2026-11-29
-> Related: [README.md](./README.md) · [CLAUDE.md](./CLAUDE.md) · [AGENTS.md](./AGENTS.md) · [PROJECT_BRIEF.md](./docs/00-overview/PROJECT_BRIEF.md)
+> Project: VoxBridge (`#BuildHybridAI 2026`) · Owner: Lead Architect · Status: Complete v0.1 · Last updated: 2026-12-01
+> Related: [README.md](./README.md) · [PROJECT_BRIEF.md](./docs/00-overview/PROJECT_BRIEF.md)
 
 Welcome to **`VoxBridge`**—the scene- and gaze-aware hybrid AI Augmentative and Alternative Communication (AAC) and Speech-Language Pathology (SLP) ecosystem built on **Firebase AI Logic** across **Android (`AICore` Gemini Nano 4)** and **Desktop Chrome 139+ (`window.LanguageModel` Gemini Nano 4)**, synchronized via **Cloud Firestore Offline Persistence**.
 
-This file is the master navigation index for **Hackathon Judges**, **Developers**, **Clinicians/Designers**, and **AI Coding Agents**.
+This file is the master navigation index for **Developers**, **Clinicians/Designers**, and **Reviewers**.
 
 ---
 
@@ -14,17 +14,15 @@ This file is the master navigation index for **Hackathon Judges**, **Developers*
 VoxBridge/
 ├── README.md                                  # Front door: problem, Pre-Existing Vakyam vs #BuildHybridAI 2026 additions, setup & demo guide
 ├── MAP.md                                     # Master navigation index, directory tree, dependency graph & role-based reading orders
-├── CLAUDE.md                                  # Instructions, commands, architecture rules & guardrails for AI coding agents
-├── AGENTS.md                                  # Multi-agent & Ralph loop pointer linking CLAUDE.md, .agent/PROMPT.md & .agent/tasks.json
-├── LICENSE                                    # Apache License 2.0 (visible in GitHub About widget per #BuildHybridAI 2026 Stage 1 gate)
+├── LICENSE                                    # Apache License 2.0
 ├── CONTRIBUTING.md                            # Local setup, branch naming, Conventional Commits, PR checklist & Definition of Done
 ├── SECURITY.md                                # Security policy, App Check attestation, 0B PII egress guarantee & vulnerability reporting SLAs
-├── CHANGELOG.md                               # Keep a Changelog history (v0.1.0 #BuildHybridAI 2026 release)
+├── CHANGELOG.md                               # Keep a Changelog history (v0.1.0 release)
 ├── CODE_OF_CONDUCT.md                         # Contributor Covenant v2.1 adapted for assistive communication & disability inclusion
 ├── .env.example                               # Documented environment variable template (zero real secrets or debug tokens)
 ├── .gitignore                                 # Blocks .env*, debug tokens, local.properties, .gradle/ and build/ artifacts
 ├── build.gradle                               # Root Android Gradle configuration (Google Services 4.4.2 & Kotlin plugins)
-├── settings.gradle                            # Gradle module registry (:app, :sdk)
+├── settings.gradle                            # Gradle module registry (:app, :opencv)
 ├── firebase.json                              # Firebase Hosting CDN headers/rewrites & Cloud Firestore rules/indexes binding
 ├── .firebaserc                                # Firebase project alias configuration
 ├── firestore.rules                            # Least-privilege roomCode (`^[A-Z0-9]{6}$`) & Anonymous Auth security rules
@@ -34,18 +32,6 @@ VoxBridge/
 ├── .github/
 │   └── workflows/
 │       └── ci-voxbridge.yml                   # GitHub Actions CI/CD: guardrails (zero legacy 2.x/startChat), Android JVM tests/APKs & Web Vitest/Hosting
-│
-├── .agent/                                    # Autonomous `/ralph-loop` Task & Verification Engine
-│   ├── PROMPT.md                              # Ralph iteration instructions & Windows JAVA_HOME + Firebase AI Logic guardrails
-│   ├── STEERING.md                            # Phase A -> Phase B -> Phase C -> Phase D execution order
-│   ├── tasks.json                             # Master 12-task checklist (TASK-1..TASK-12) with pass/fail status
-│   ├── prd/
-│   │   ├── PRD.md                             # Complete Ralph implementation specification
-│   │   └── SUMMARY.md                         # Compact architectural context injected per iteration
-│   ├── tasks/
-│   │   └── TASK-1.json .. TASK-12.json        # Atomic per-task specs with file paths, acceptance criteria & verification commands
-│   └── logs/
-│       └── LOG.md                             # Chronological build & test verification log
 │
 ├── api/
 │   └── openapi.yaml                           # OpenAPI 3.1 contract for Firebase AI Logic hybrid schemas & Firestore REST/sync payloads
@@ -85,12 +71,10 @@ VoxBridge/
 │       ├── components/                        # Vakyam Navbar, Footer, WorkbenchControlStrip, IrisMark, PhoneMockup, KeyboardDemo & 5 workbench panels
 │       └── App.tsx                            # Multi-page router shell wrapping VoxBridgeProvider, Navbar, Routes & Footer
 │
-└── docs/                                      # Complete `/bible` Company-Grade Documentation Set (55+ Files)
+└── docs/                                      # Engineering, AI, Security, Design & Product Documentation
     ├── 00-overview/
     │   ├── PROJECT_BRIEF.md                   # Single source of truth: F-01..F-10, E-01..E-06, M-01..M-04, P-01..P-04, API-01..API-08, R-01..R-08
-    │   ├── VISION.md                          # North-star mission, 1/5/10-year roadmap & Split-Brain Hybrid AI thesis
-    │   ├── PITCH.md                           # 180-second video script (30s Cynthia Jiang hook), fallback plan & 20+ judge Q&A bank
-    │   └── HACKATHON_PLAN.md                  # Hour-by-hour execution plan, critical path & Devpost submission checklist
+    │   └── VISION.md                          # North-star mission, 1/5/10-year roadmap & Split-Brain Hybrid AI thesis
     ├── 01-product/
     │   ├── PRD.md                             # Functional (F-01..F-10) & non-functional requirements, acceptance criteria & release gates
     │   ├── PERSONAS.md                        # P-01 Ramesh (aphasia), P-02 Ananya (caregiver), P-03 Dr. Meera (SLP), P-04 Aarav (pediatric autism)
@@ -152,7 +136,6 @@ VoxBridge/
     │   ├── FINANCIALS.md                      # Unit economics (92% gross margin, 12.8x LTV:CAC), 3-year P&L & Accel/Google AI Futures thesis
     │   └── IMPACT.md                          # Theory of change, WHO/UNICEF assistive gap, SDG 3/4/10 mapping & patient stories
     └── 08-project/
-        ├── BACKLOG.md                         # Epics EPIC-A..D & tickets TASK-1..TASK-12 mapped to .agent/tasks.json
         ├── TEAM.md                            # Workstream ownership & RACI governance matrix
         └── GLOSSARY.md                        # Clinical AAC, Indian DPI/regulatory & Firebase AI Logic technical glossary
 ```
@@ -174,7 +157,6 @@ VoxBridge/
 | **Exact prompts, `ReflexTileResponseSchema` JSON contract & Server Prompt Templates** | [`docs/04-ai/PROMPTS.md`](./docs/04-ai/PROMPTS.md) & [`api/openapi.yaml`](./api/openapi.yaml) |
 | **Unit economics proving 86.2% on-device offload = ₹1.91 ($0.023)/user/mo AI cost** | [`docs/05-ops/COST.md`](./docs/05-ops/COST.md) & [`docs/07-business/FINANCIALS.md`](./docs/07-business/FINANCIALS.md) |
 | **DPDP Act 2023, HIPAA Safe Harbor, FTC Act §5 & CDSCO/FDA Class I compliance** | [`docs/06-security-compliance/PRIVACY.md`](./docs/06-security-compliance/PRIVACY.md), [`COMPLIANCE.md`](./docs/06-security-compliance/COMPLIANCE.md) & [`MEDICAL_DEVICE.md`](./docs/06-security-compliance/MEDICAL_DEVICE.md) |
-| **180-second demo script (first 30s hook) & answers to 20+ judge questions** | [`docs/00-overview/PITCH.md`](./docs/00-overview/PITCH.md) |
 
 ---
 
@@ -197,35 +179,26 @@ flowchart TD
 
     ObsCost --> Biz["07-business/BUSINESS_MODEL.md,\nGTM.md, FINANCIALS.md & IMPACT.md"]
     MobileWeb --> CICD["05-ops/CICD.md, DEPLOYMENT.md &\n.github/workflows/ci-voxbridge.yml"]
-    CICD --> Backlog["08-project/BACKLOG.md &\n.agent/tasks.json (TASK-1..12)"]
 ```
 
 ---
 
 ## 4. Recommended Reading Orders by Role
 
-### A. For `#BuildHybridAI 2026` Judges (5-Minute Rapid Technical & Impact Audit)
+### A. For `#BuildHybridAI 2026` Reviewers (5-Minute Rapid Technical & Impact Audit)
 1. [`README.md`](./README.md) — Overview, live Firebase Hosting link, and Pre-Existing vs. `#BuildHybridAI 2026` table.
 2. [`docs/00-overview/PROJECT_BRIEF.md`](./docs/00-overview/PROJECT_BRIEF.md) — The 4-mode `Firebase AI Logic` architecture (`M-01`..`M-04`) and feature matrix (`F-01`..`F-10`).
 3. [`docs/04-ai/MODELS.md`](./docs/04-ai/MODELS.md) & [`docs/04-ai/PROMPTS.md`](./docs/04-ai/PROMPTS.md) — How `ONLY_ON_DEVICE`, `PREFER_ON_DEVICE`, `PREFER_IN_CLOUD`, and `ONLY_IN_CLOUD` work together with `ReflexTileResponseSchema`, Maps Grounding, and `gemini-3.8-flash-tts`.
 4. [`docs/05-ops/OBSERVABILITY.md`](./docs/05-ops/OBSERVABILITY.md) & [`docs/05-ops/COST.md`](./docs/05-ops/COST.md) — Live `result.response.inferenceSource` HUD (`F-09`) and 86.2% on-device cost offload proof.
-5. [`docs/00-overview/PITCH.md`](./docs/00-overview/PITCH.md) — 180-second video walkthrough and Judge Q&A bank.
 
 ### B. For Android & Web Developers
-1. [`CLAUDE.md`](./CLAUDE.md) — Build commands (`JAVA_HOME` rule on Windows), folder layout, and strict guardrails.
+1. [`README.md`](./README.md) & [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Build commands (`JAVA_HOME` rule on Windows), folder layout, and guardrails.
 2. [`docs/03-engineering/ENVIRONMENT_SETUP.md`](./docs/03-engineering/ENVIRONMENT_SETUP.md) — Local Android Studio, Chrome 139 flags, and App Check debug token setup.
 3. [`docs/03-engineering/ARCHITECTURE.md`](./docs/03-engineering/ARCHITECTURE.md) & [`docs/03-engineering/DATA_MODEL.md`](./docs/03-engineering/DATA_MODEL.md) — C4 diagrams, sequence flows, and `E-01`..`E-06` Firestore schemas.
 4. [`docs/03-engineering/MOBILE.md`](./docs/03-engineering/MOBILE.md) & [`docs/03-engineering/FRONTEND.md`](./docs/03-engineering/FRONTEND.md) — Implementation details for `VoxBridge/app/` and `VoxBridge/web/`.
-5. [`docs/08-project/BACKLOG.md`](./docs/08-project/BACKLOG.md) — Atomic tasks (`TASK-1`..`TASK-12`).
 
 ### C. For Speech-Language Pathologists (SLPs), Clinicians & Accessibility Reviewers
 1. [`docs/01-product/PERSONAS.md`](./docs/01-product/PERSONAS.md) & [`docs/01-product/USER_JOURNEYS.md`](./docs/01-product/USER_JOURNEYS.md) — Clinical personas (`P-01`..`P-04`) and rehabilitation workflows.
 2. [`docs/02-design/ACCESSIBILITY.md`](./docs/02-design/ACCESSIBILITY.md) & [`docs/02-design/LOCALIZATION.md`](./docs/02-design/LOCALIZATION.md) — WCAG 2.2 AAA high-contrast tokens, `64dp` gaze targets, and Indic speech synthesis.
 3. [`docs/04-ai/RESPONSIBLE_AI.md`](./docs/04-ai/RESPONSIBLE_AI.md) & [`docs/06-security-compliance/MEDICAL_DEVICE.md`](./docs/06-security-compliance/MEDICAL_DEVICE.md) — Human-in-the-loop guarantees, zero-egress privacy, and CDSCO/FDA Class I boundaries.
 4. [`docs/07-business/IMPACT.md`](./docs/07-business/IMPACT.md) — Clinical outcome metrics (`KSR %`, `WPM`, turn-taking latency).
-
-### D. For Autonomous AI Coding Agents (`/ralph-loop` & Swarm Workers)
-1. [`CLAUDE.md`](./CLAUDE.md) & [`AGENTS.md`](./AGENTS.md)
-2. [`.agent/PROMPT.md`](./.agent/PROMPT.md) & [`.agent/STEERING.md`](./.agent/STEERING.md)
-3. [`.agent/prd/SUMMARY.md`](./.agent/prd/SUMMARY.md) & [`.agent/tasks.json`](./.agent/tasks.json)
-4. [`docs/00-overview/PROJECT_BRIEF.md`](./docs/00-overview/PROJECT_BRIEF.md)

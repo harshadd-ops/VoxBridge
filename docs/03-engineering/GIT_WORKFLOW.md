@@ -34,7 +34,7 @@ All commits must follow the **Conventional Commits 1.0.0** specification referen
 Types:
 - feat:     New hybrid AI feature, UI screen, or Firestore sync flow
 - fix:      Bug fix (e.g., MainActivity mode guard, AppCheck release split)
-- docs:     Documentation in docs/, README.md, MAP.md, CLAUDE.md, or api/openapi.yaml
+- docs:     Documentation in docs/, README.md, MAP.md, or api/openapi.yaml
 - test:     Adding or updating JUnit or Vitest tests
 - chore:    Build scripts, Gradle BoM updates, CI workflows, .gitignore
 - refactor: Extracting pure helpers (e.g., ClinicalContextHelper.kt) without behavior change

@@ -30,5 +30,5 @@
 
 - [Full Technical Architecture Reference (`llms-full.txt`)](https://voxbridge-vakyam-2026.web.app/llms-full.txt): Complete system architecture, Firestore data models (`E-01`..`E-06`), and build/test specifications.
 - [Service & Capability Manifest (`/.well-known/agent.json`)](https://voxbridge-vakyam-2026.web.app/.well-known/agent.json): Machine-readable service metadata and route index.
-- [GitHub Repository (`harshadd-ops/VoxBridge`)](https://github.com/harshadd-ops/VoxBridge): Full source code, 55+ engineering docs, `MAP.md`, `CLAUDE.md`, `api/openapi.yaml`, and Apache-2.0 `LICENSE`.
+- [GitHub Repository (`harshadd-ops/VoxBridge`)](https://github.com/harshadd-ops/VoxBridge): Full source code, architecture documentation, `MAP.md`, `api/openapi.yaml`, and Apache-2.0 `LICENSE`.
 - [Android Release APK (`v0.1.0`)](https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk): Native Android 8.0+ (`minSdk 26`) Pocket Communicator APK.

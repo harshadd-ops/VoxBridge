@@ -25,7 +25,6 @@ jobs:
           test -f LICENSE
           grep -q "Apache License" LICENSE
           test -f MAP.md
-          test -f CLAUDE.md
           test -f api/openapi.yaml
 
       - name: Enforce Zero Deprecated Model & Zero startChat() Guardrails (F-04, F-10)
@@ -38,15 +37,6 @@ jobs:
           if grep -RInE "gemini-2\.[05]" app/src/main/ web/src/ 2>/dev/null; then
             echo "ERROR: Legacy 2.x/2.5 model strings are prohibited (Dec 1, 2026 deprecation rule, F-10)."
             exit 1
-          fi
-
-      - name: Validate .agent/ Ralph Task JSON Schemas
-        run: |
-          if [ -f .agent/tasks.json ]; then
-            jq empty .agent/tasks.json
-            for f in .agent/tasks/TASK-*.json; do
-              [ -f "$f" ] && jq empty "$f"
-            done
           fi
 
   android-build-and-test:
