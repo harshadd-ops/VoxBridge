@@ -2,7 +2,8 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import {
   DEFAULT_REMOTE_CONFIG,
   firebaseConfig,
-  getActiveRemoteConfigValues
+  getActiveRemoteConfigValues,
+  resolveConfidenceThresholdFromRemoteConfig
 } from "../lib/firebase";
 import {
   activateOnDeviceGeminiNanoEngine,
@@ -33,8 +34,18 @@ describe("VoxBridge Firebase Core & 4-Mode Hybrid AI Router", () => {
     expect(rc.fallback_cloud_model).toBe("gemini-3.5-flash-lite");
     expect(rc.reasoning_cloud_model).toBe("gemini-4-hydrogen");
     expect(rc.tts_cloud_model).toBe("gemini-3.8-flash-tts");
+    expect(rc.confidence_threshold).toBe(0.78);
+    expect(rc.confidence_escalation_tau).toBe(0.78);
     const legacyPrefix = ["gemini", "2.5"].join("-");
     expect(JSON.stringify(DEFAULT_REMOTE_CONFIG)).not.toContain(legacyPrefix);
+  });
+
+  it("resolves confidence_escalation_tau first and falls back to confidence_threshold and 0.78", () => {
+    expect(resolveConfidenceThresholdFromRemoteConfig(0.84, 0.72)).toBe(0.84);
+    expect(resolveConfidenceThresholdFromRemoteConfig(0, 0.81)).toBe(0.81);
+    expect(resolveConfidenceThresholdFromRemoteConfig(1.2, 0.65)).toBe(0.65);
+    expect(resolveConfidenceThresholdFromRemoteConfig(Number.NaN, 0)).toBe(0.78);
+    expect(resolveConfidenceThresholdFromRemoteConfig(-0.1, 1.5, 0.78)).toBe(0.78);
   });
 
   it("instantiates and caches all 4 canonical Firebase AI Logic GenerativeModel instances across calls", () => {

@@ -1,6 +1,6 @@
 <resources>
     <!-- Untranslatable Strings -->
-    <string name="app_name" translatable="false">Vakyam</string>
+    <string name="app_name" translatable="false">VoxBridge</string>
 
     <!-- Gaze Types -->
     <string name="Straight">Straight</string>
@@ -28,7 +28,7 @@
     <!-- Calibration UI Strings -->
     <string name="Calibration_TopBarTitle">Calibrate</string>
     <string name="Calibration_Title">Eye calibration</string>
-    <string name="Calibration_Description">Calibrate your eyes for Vakyam to recognize your eye gestures. Make sure your eyes are on the same level as the front-end camera (see the picture). Press start, then hold your gaze in each direction until you hear a beep. Each direction is captured automatically.</string>
+    <string name="Calibration_Description">Calibrate your eyes for VoxBridge to recognize your eye gestures. Make sure your eyes are on the same level as the front-end camera (see the picture). Press start, then hold your gaze in each direction until you hear a beep. Each direction is captured automatically.</string>
     <string name="Calibration_Continue">Continue</string>
     <string name="Calibration_Start">Start</string>
     <string name="Calibration_Restart">Restart</string>
@@ -132,7 +132,7 @@
     <string name="Settings_Error">Gaze Error</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="Sensor_ThermalCritical">The phone is warm, so Vakyam is running a little slower while it cools down. Eye typing keeps working. This clears by itself once the phone has cooled.</string>
+    <string name="Sensor_ThermalCritical">The phone is warm, so VoxBridge is running a little slower while it cools down. Eye typing keeps working. This clears by itself once the phone has cooled.</string>
     <string name="Sensor_ChipThermal">Phone warm</string>
     <string name="Sensor_ChipChargingWarm">Charging warm</string>
     <string name="Sensor_ChipChargingHot">Unplug charger</string>

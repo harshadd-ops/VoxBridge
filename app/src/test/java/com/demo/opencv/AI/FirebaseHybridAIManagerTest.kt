@@ -150,4 +150,18 @@ class FirebaseHybridAIManagerTest {
         assertEquals("wav", alreadyWavExt)
         assertEquals(wavBytes.size, alreadyWavBytes.size)
     }
+
+    @Test
+    fun resolveConfidenceEscalationTau_prefersValidTauFallsBackToLegacyAndDefault() {
+        assertEquals(0.86, FirebaseHybridAIManager.resolveConfidenceEscalationTau(0.86, 0.72), 1e-6)
+        assertEquals(1.0, FirebaseHybridAIManager.resolveConfidenceEscalationTau(1.0, 0.72), 1e-6)
+        assertEquals(0.72, FirebaseHybridAIManager.resolveConfidenceEscalationTau(0.0, 0.72), 1e-6)
+        assertEquals(0.72, FirebaseHybridAIManager.resolveConfidenceEscalationTau(-0.2, 0.72), 1e-6)
+        assertEquals(0.72, FirebaseHybridAIManager.resolveConfidenceEscalationTau(1.25, 0.72), 1e-6)
+        assertEquals(0.72, FirebaseHybridAIManager.resolveConfidenceEscalationTau(Double.NaN, 0.72), 1e-6)
+        assertEquals(0.78, FirebaseHybridAIManager.resolveConfidenceEscalationTau(0.0, 0.0), 1e-6)
+        assertEquals(0.78, FirebaseHybridAIManager.resolveConfidenceEscalationTau(Double.NaN, -1.0), 1e-6)
+        assertEquals(0.65, FirebaseHybridAIManager.resolveConfidenceEscalationTau(Double.NaN, 1.5, 0.65), 1e-6)
+        assertEquals(0.78, FirebaseHybridAIManager.getInstance().resolveConfidenceThreshold(), 1e-6)
+    }
 }

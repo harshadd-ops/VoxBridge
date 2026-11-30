@@ -127,6 +127,7 @@ public class UserDataManager extends Application {
         defaults.put("reasoning_cloud_model", "gemini-4-hydrogen");
         defaults.put("tts_cloud_model", "gemini-3.8-flash-tts");
         defaults.put("confidence_threshold", 0.78);
+        defaults.put("confidence_escalation_tau", 0.78);
         defaults.put("force_on_device_only", false);
         return defaults;
     }

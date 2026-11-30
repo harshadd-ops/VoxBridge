@@ -163,7 +163,7 @@ public class clinician_mode_display extends Fragment {
                 return;
             }
             Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(Intent.EXTRA_SUBJECT, "Vakyam typing tests")
+                    .putExtra(Intent.EXTRA_SUBJECT, "VoxBridge typing tests")
                     .putExtra(Intent.EXTRA_TEXT, csv);
             startActivity(Intent.createChooser(send, getString(R.string.TypingTest_Share)));
         });

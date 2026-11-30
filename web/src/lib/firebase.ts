@@ -31,6 +31,7 @@ export interface VoxBridgeRemoteConfig {
   reasoning_cloud_model: string;
   tts_cloud_model: string;
   confidence_threshold: number;
+  confidence_escalation_tau?: number;
   force_on_device_only: boolean;
 }
 
@@ -40,8 +41,27 @@ export const DEFAULT_REMOTE_CONFIG: VoxBridgeRemoteConfig = {
   reasoning_cloud_model: "gemini-4-hydrogen",
   tts_cloud_model: "gemini-3.8-flash-tts",
   confidence_threshold: 0.78,
+  confidence_escalation_tau: 0.78,
   force_on_device_only: false
 };
+
+/**
+ * Resolves the active confidence escalation threshold (`confidence_escalation_tau` first,
+ * falling back to legacy `confidence_threshold`, then `defaultTau` = 0.78).
+ */
+export function resolveConfidenceThresholdFromRemoteConfig(
+  tauValue: number,
+  legacyThreshold: number,
+  defaultTau: number = DEFAULT_REMOTE_CONFIG.confidence_threshold
+): number {
+  if (Number.isFinite(tauValue) && tauValue > 0 && tauValue <= 1) {
+    return tauValue;
+  }
+  if (Number.isFinite(legacyThreshold) && legacyThreshold > 0 && legacyThreshold <= 1) {
+    return legacyThreshold;
+  }
+  return defaultTau;
+}
 
 // Official Firebase Web Config retrieved via `firebase apps:sdkconfig WEB --project voxbridge-vakyam-2026`
 export const firebaseConfig = {
@@ -183,6 +203,9 @@ export function initVoxBridgeRemoteConfig(): RemoteConfig | null {
       reasoning_cloud_model: DEFAULT_REMOTE_CONFIG.reasoning_cloud_model,
       tts_cloud_model: DEFAULT_REMOTE_CONFIG.tts_cloud_model,
       confidence_threshold: DEFAULT_REMOTE_CONFIG.confidence_threshold,
+      confidence_escalation_tau:
+        DEFAULT_REMOTE_CONFIG.confidence_escalation_tau ??
+        DEFAULT_REMOTE_CONFIG.confidence_threshold,
       force_on_device_only: DEFAULT_REMOTE_CONFIG.force_on_device_only
     };
     remoteConfigInstance = rc;
@@ -199,6 +222,21 @@ export function getActiveRemoteConfigValues(): VoxBridgeRemoteConfig {
   const rc = initVoxBridgeRemoteConfig();
   if (!rc) return { ...DEFAULT_REMOTE_CONFIG };
   try {
+    const tauValueObj = getValue(rc, "confidence_escalation_tau");
+    const legacyValueObj = getValue(rc, "confidence_threshold");
+    const tauSource =
+      typeof tauValueObj.getSource === "function" ? tauValueObj.getSource() : "remote";
+    const tauNumber =
+      tauSource === "default" || tauSource === "static"
+        ? 0
+        : Number(tauValueObj.asNumber());
+    const legacyNumber = Number(legacyValueObj.asNumber());
+    const resolvedThreshold = resolveConfidenceThresholdFromRemoteConfig(
+      tauNumber,
+      legacyNumber,
+      DEFAULT_REMOTE_CONFIG.confidence_threshold
+    );
+
     return {
       active_cloud_model:
         getValue(rc, "active_cloud_model").asString() ||
@@ -212,9 +250,8 @@ export function getActiveRemoteConfigValues(): VoxBridgeRemoteConfig {
       tts_cloud_model:
         getValue(rc, "tts_cloud_model").asString() ||
         DEFAULT_REMOTE_CONFIG.tts_cloud_model,
-      confidence_threshold:
-        Number(getValue(rc, "confidence_threshold").asNumber()) ||
-        DEFAULT_REMOTE_CONFIG.confidence_threshold,
+      confidence_threshold: resolvedThreshold,
+      confidence_escalation_tau: resolvedThreshold,
       force_on_device_only:
         getValue(rc, "force_on_device_only").asBoolean() ??
         DEFAULT_REMOTE_CONFIG.force_on_device_only

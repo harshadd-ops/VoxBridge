@@ -266,6 +266,20 @@ class FirebaseHybridAIManager internal constructor(
         }
     }
 
+    fun resolveConfidenceThreshold(): Double {
+        val tauValue = try {
+            FirebaseRemoteConfig.getInstance().getDouble("confidence_escalation_tau")
+        } catch (_: Throwable) {
+            Double.NaN
+        }
+        val legacyThreshold = try {
+            FirebaseRemoteConfig.getInstance().getDouble("confidence_threshold")
+        } catch (_: Throwable) {
+            Double.NaN
+        }
+        return resolveConfidenceEscalationTau(tauValue, legacyThreshold)
+    }
+
     private fun readRemoteConfigModel(key: String, defaultModel: String): String {
         val raw = try {
             FirebaseRemoteConfig.getInstance().getString(key)
@@ -829,6 +843,27 @@ class FirebaseHybridAIManager internal constructor(
 
         const val MAX_ON_DEVICE_OUTPUT_TOKENS = 180
         const val MAX_ROLLING_STATE_TOKENS = 150
+        const val DEFAULT_CONFIDENCE_ESCALATION_TAU = 0.78
+
+        /**
+         * Resolves the active confidence escalation threshold (`tau`) from Remote Config values.
+         * Returns `tauValue` if in `(0.0, 1.0]`, else `legacyThreshold` if in `(0.0, 1.0]`, else `defaultTau`.
+         */
+        @JvmStatic
+        @JvmOverloads
+        fun resolveConfidenceEscalationTau(
+            tauValue: Double,
+            legacyThreshold: Double,
+            defaultTau: Double = DEFAULT_CONFIDENCE_ESCALATION_TAU
+        ): Double {
+            if (!tauValue.isNaN() && tauValue > 0.0 && tauValue <= 1.0) {
+                return tauValue
+            }
+            if (!legacyThreshold.isNaN() && legacyThreshold > 0.0 && legacyThreshold <= 1.0) {
+                return legacyThreshold
+            }
+            return defaultTau
+        }
         private const val MAX_ROLLING_STATE_CHARS = 560 // ~140 tokens max
         private const val MAX_SCENE_DIMENSION_PX = 1024
         private const val EST_CLOUD_CALL_USD = 0.00045

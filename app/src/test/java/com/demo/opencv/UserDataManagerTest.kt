@@ -66,6 +66,7 @@ class UserDataManagerTest {
         assertEquals("gemini-4-hydrogen", defaults["reasoning_cloud_model"])
         assertEquals("gemini-3.8-flash-tts", defaults["tts_cloud_model"])
         assertEquals(0.78, defaults["confidence_threshold"])
+        assertEquals(0.78, defaults["confidence_escalation_tau"])
         assertEquals(false, defaults["force_on_device_only"])
     }
 }

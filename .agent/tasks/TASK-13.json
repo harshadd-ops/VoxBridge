@@ -1,0 +1,45 @@
+{
+  "id": "TASK-13",
+  "title": "Production Hardening & Live Virtual Phone Emulator Verification (Phase D.3)",
+  "category": "verification",
+  "description": "Harden Remote Config confidence_escalation_tau / confidence_threshold parity across Android & Web, guard MainActivity.bindCamera() against virtual/unavailable front camera crashes, cold-boot Pixel_10 emulator (emulator-5554) and verify live com.vakyam.app execution + Firestore RoomCode sync + zero crashes, then run full Gradle/Vitest/Vite/Hosting/Release verification.",
+  "acceptanceCriteria": [
+    "Android & Web honor Firebase Remote Config `confidence_escalation_tau` (falling back to `confidence_threshold` / `0.78`), backed by JVM and Vitest tests",
+    "`MainActivity.bindCamera()` wraps `bindToLifecycle` safely so virtual/emulator camera edge cases never crash app startup",
+    "`emulator-5554` (`Pixel_10`) runs `com.vakyam.app` (`com.demo.opencv/.MainActivity`) cleanly with 0 crash exceptions in logcat, verified UI screenshots, and verified Firestore RoomCode sync with `https://voxbridge-vakyam-2026.web.app`",
+    "Web (`npm run typecheck`, `npm test -- --run`, `npm run build`), Firebase Hosting live 6-route browser check, and Android (`:app:testDebugUnitTest`, `:app:assembleDebug`, `:app:assembleRelease`) all pass cleanly"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "description": "Add Remote Config confidence_escalation_tau parity & camera bind safety on Android",
+      "details": "Update `UserDataManager.java`, `FirebaseHybridAIManager.kt`, and `MainActivity.java`, plus JVM tests in `UserDataManagerTest.kt` and `FirebaseHybridAIManagerTest.kt`.",
+      "pass": true
+    },
+    {
+      "step": 2,
+      "description": "Add Remote Config confidence_escalation_tau parity on Web",
+      "details": "Update `web/src/lib/firebase.ts` (`getActiveRemoteConfigValues`) and `web/src/test/hybridAi.test.ts`.",
+      "pass": true
+    },
+    {
+      "step": 3,
+      "description": "Cold-boot Pixel_10 emulator, install com.vakyam.app, verify live UI/sync/crash-free runtime",
+      "details": "Cold-boot `Pixel_10` without snapshot, install debug APK, grant CAMERA/RECORD_AUDIO permissions, capture UI screenshot, test Firestore RoomCode sync, inspect logcat crash buffer.",
+      "pass": true
+    },
+    {
+      "step": 4,
+      "description": "Run full production gates, deploy Firebase Hosting, sync git & GitHub Release",
+      "details": "Run Gradle test/debug/release, Web typecheck/vitest/build, `firebase deploy --only hosting,firestore:rules`, verify all 6 live routes, commit & sync release.",
+      "pass": true
+    }
+  ],
+  "dependencies": [
+    "TASK-12"
+  ],
+  "estimatedComplexity": "medium",
+  "technicalNotes": [
+    "Never commit web/.env.local or real App Check debug tokens to Git."
+  ]
+}

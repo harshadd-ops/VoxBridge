@@ -198,7 +198,7 @@ public class MainActivity extends AppCompatActivity
         // instantiating object of Presenter Interface
         presenter = new Presenter(this, new Model());
 
-        Log.d("MainActivityVakyam", "initialized");
+        Log.d("MainActivityVoxBridge", "initialized");
         try {
             presenter.initialize(this, getApplication()); // initialize presenter
         } catch (IOException | JSONException e) {
@@ -528,7 +528,7 @@ public class MainActivity extends AppCompatActivity
                     })
             );
         } catch (Throwable t) {
-            Log.w("MainActivityVakyam", "Unable to start Firestore room listeners", t);
+            Log.w("MainActivityVoxBridge", "Unable to start Firestore room listeners", t);
         }
     }
 
@@ -545,7 +545,7 @@ public class MainActivity extends AppCompatActivity
                 auth.signInAnonymously();
             }
         } catch (Throwable t) {
-            Log.w("MainActivityVakyam", "FirebaseAuth listener unavailable", t);
+            Log.w("MainActivityVoxBridge", "FirebaseAuth listener unavailable", t);
         }
     }
 
@@ -706,21 +706,26 @@ public class MainActivity extends AppCompatActivity
             try {
                 cameraProvider = cameraProviderFuture.get();
                 bindCamera(cameraProvider);
-
-            } catch (ExecutionException | InterruptedException e) {
-                // No errors need to be handled for this Future.
-                // This should never be reached.
+            } catch (Throwable t) {
+                Log.w("MainActivityVoxBridge", "CameraProvider initialization failed", t);
+                notifyCameraUnavailableNonFatal();
             }
         }, ContextCompat.getMainExecutor(this));
     }
 
+    private void notifyCameraUnavailableNonFatal() {
+        mainHandler.post(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            Toast.makeText(
+                    this,
+                    "Front camera unavailable — touch & hybrid AI modes remain active.",
+                    Toast.LENGTH_LONG
+            ).show();
+        });
+    }
+
     @OptIn(markerClass = ExperimentalCamera2Interop.class)
     void bindCamera(@NonNull ProcessCameraProvider cameraProvider) {
-
-        CameraSelector cameraSelector = new CameraSelector.Builder()
-                .requireLensFacing(CameraSelector.LENS_FACING_FRONT)
-                .build();
-
         ImageAnalysis.Builder newBuilder = new ImageAnalysis.Builder();
 
         Camera2Interop.Extender<ImageAnalysis> ext = new Camera2Interop.Extender<>(newBuilder);
@@ -767,8 +772,35 @@ public class MainActivity extends AppCompatActivity
                 image.close();
             }
         });
-        cameraProvider.bindToLifecycle(this, cameraSelector, imageAnalysis);
-        boundAnalysis = imageAnalysis;
+
+        try {
+            if (boundAnalysis != null) {
+                cameraProvider.unbind(boundAnalysis);
+                boundAnalysis = null;
+            }
+            CameraSelector cameraSelector = new CameraSelector.Builder()
+                    .requireLensFacing(CameraSelector.LENS_FACING_FRONT)
+                    .build();
+            cameraProvider.bindToLifecycle(this, cameraSelector, imageAnalysis);
+            boundAnalysis = imageAnalysis;
+        } catch (Throwable frontError) {
+            Log.w("MainActivityVoxBridge", "Front camera unavailable or busy; checking fallback camera", frontError);
+            boundAnalysis = null;
+            boolean boundFallback = false;
+            try {
+                if (cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
+                    cameraProvider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, imageAnalysis);
+                    boundAnalysis = imageAnalysis;
+                    boundFallback = true;
+                    Log.i("MainActivityVoxBridge", "Bound fallback rear camera on emulated/constrained hardware");
+                }
+            } catch (Throwable fallbackError) {
+                Log.w("MainActivityVoxBridge", "Fallback camera bind also failed", fallbackError);
+            }
+            if (!boundFallback) {
+                notifyCameraUnavailableNonFatal();
+            }
+        }
     }
 
     private void setRingLight(boolean on) {
@@ -936,7 +968,7 @@ public class MainActivity extends AppCompatActivity
                         }
                     }
                 } catch (Throwable t) {
-                    Log.w("MainActivityVakyam", "Rear scene frame extraction fallback", t);
+                    Log.w("MainActivityVoxBridge", "Rear scene frame extraction fallback", t);
                     if (raw != null && raw != captured && !raw.isRecycled()) {
                         raw.recycle();
                     }
@@ -952,7 +984,7 @@ public class MainActivity extends AppCompatActivity
                         cameraProvider.unbind(rearSnapAnalysis);
                         bindCamera(cameraProvider); // Immediately restore LENS_FACING_FRONT for eye gaze
                     } catch (Throwable t) {
-                        Log.w("MainActivityVakyam", "Error restoring front camera", t);
+                        Log.w("MainActivityVoxBridge", "Error restoring front camera", t);
                     } finally {
                         capturingRearScene = false;
                     }
@@ -961,7 +993,7 @@ public class MainActivity extends AppCompatActivity
             });
             cameraProvider.bindToLifecycle(this, backSelector, rearSnapAnalysis);
         } catch (Throwable t) {
-            Log.w("MainActivityVakyam", "Rear camera unavailable, restoring front camera & using fallback scene", t);
+            Log.w("MainActivityVoxBridge", "Rear camera unavailable, restoring front camera & using fallback scene", t);
             capturingRearScene = false;
             try {
                 bindCamera(cameraProvider);

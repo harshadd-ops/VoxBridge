@@ -4,6 +4,17 @@
 
 ---
 
+## [2026-11-30] TASK-13 Completed — Production Hardening & Live Pixel_10 Emulator QA
+
+- **Tasks Completed:** `TASK-13` (13/13 tasks in `.agent/tasks.json` now `passes = true`)
+- **Summary of Changes:**
+  - **Remote Config Parameter Parity:** Added `confidence_escalation_tau` resolution (with fallback to `confidence_threshold` / `0.78`) across Android (`UserDataManager.java`, `FirebaseHybridAIManager.kt`) and Web (`web/src/lib/firebase.ts`), plus unit tests in `UserDataManagerTest.kt`, `FirebaseHybridAIManagerTest.kt`, and `web/src/test/hybridAi.test.ts`.
+  - **Camera Bind Resilience (`MainActivity.java`):** Guarded `startCamera()` and `bindCamera()` with `try/catch` and fallback to `DEFAULT_BACK_CAMERA` / non-fatal notification on virtual/emulated hardware where front camera binding may fail.
+  - **Live Emulator Verification (`Pixel_10` API 37 / `emulator-5554`):** Cold-booted emulator cleanly (`-no-snapshot-load`), installed `app-debug.apk`, granted `CAMERA`/`RECORD_AUDIO`, verified `MainActivity` launch (`0` crashes in `logcat -b crash`), tested Room pairing (`VOX26A`), `Scene` tile capture, and `Places & Voice`.
+  - **Verification & Deploy:** Web (`tsc --noEmit`, 3 Vitest files / 20 tests, `vite build`), Android (42 suites / 337 unit tests, `:app:assembleDebug`, `:app:assembleRelease`), and `firebase deploy --only hosting,firestore:rules` all passed cleanly.
+
+---
+
 ## [2026-11-29] Vakyam UI Revamp (6-Page Web Workbench + Android HUD Alignment + Live App Check Deploy)
 
 - **Summary of Changes:**
