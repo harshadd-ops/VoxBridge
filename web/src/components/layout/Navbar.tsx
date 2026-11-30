@@ -7,9 +7,14 @@ import {
   Tooltip
 } from "@heroui/react";
 import { Link, NavLink } from "react-router-dom";
-import { AlertTriangle, Lock, Smartphone } from "lucide-react";
+import { AlertTriangle, Download, Lock, Smartphone } from "lucide-react";
 import { useVakyamThemeLang } from "@/i18n/vakyamStrings";
 import { useVoxBridge } from "@/context/VoxBridgeContext";
+import {
+  ANDROID_APK_FILENAME,
+  ANDROID_APK_URL,
+  ANDROID_APK_VERSION
+} from "@/lib/appRelease";
 import { trackSpotlight } from "@/lib/spotlight";
 import { IrisMark } from "@/components/brand/IrisMark";
 import {
@@ -119,6 +124,10 @@ export const Navbar: React.FC = () => {
     : "bg-[var(--indigo-600)]";
 
   const ctaLabel = lang === "mr" ? "दृश्य प्रयोगशाळा उघडा" : "Open Scene Lab";
+  const downloadLabel =
+    lang === "mr"
+      ? `अ‍ॅप डाउनलोड करा (${ANDROID_APK_VERSION})`
+      : `Download App (${ANDROID_APK_VERSION})`;
 
   return (
     <>
@@ -313,6 +322,16 @@ export const Navbar: React.FC = () => {
 
                         <Drawer.Footer className="flex flex-col items-stretch gap-3 pb-8">
                           <LanguageSwitch className="self-start" />
+                          <a
+                            href={ANDROID_APK_URL}
+                            download={ANDROID_APK_FILENAME}
+                            rel="noopener noreferrer"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="btn-hero btn-hero-indigo inline-flex w-full items-center justify-center gap-2 rounded-full no-underline"
+                          >
+                            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            <span>{downloadLabel}</span>
+                          </a>
                           <Link
                             to="/scene-lab"
                             onClick={() => setIsMenuOpen(false)}

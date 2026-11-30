@@ -1,10 +1,16 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ProgressBar } from "@heroui/react";
+import { Download } from "lucide-react";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useVoxBridge } from "@/context/VoxBridgeContext";
 import { useVakyamThemeLang } from "@/i18n/vakyamStrings";
 import { useIsNarrow } from "@/hooks/useMediaQuery";
+import {
+  ANDROID_APK_FILENAME,
+  ANDROID_APK_URL,
+  ANDROID_APK_VERSION
+} from "@/lib/appRelease";
 import { trackSpotlight } from "@/lib/spotlight";
 import { MaskHeadline, Reveal, RevealGroup, RevealItem } from "@/motion/primitives";
 import { KolamDivider, CornerMotif } from "@/components/brand/Ornaments";
@@ -170,6 +176,19 @@ export function OverviewPage() {
               <span>Launch Scene Lab</span>
               <ArrowUpRightIcon size={17} className="arrow" />
             </Link>
+            <a
+              href={ANDROID_APK_URL}
+              download={ANDROID_APK_FILENAME}
+              rel="noopener noreferrer"
+              onPointerMove={trackSpotlight}
+              className="btn-hero btn-hero-indigo spotlight inline-flex items-center justify-center gap-2.5 no-underline"
+            >
+              <Download className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+              <span>{lang === "mr" ? "अ‍ॅप डाउनलोड करा" : "Download App"}</span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight dark:bg-black/15">
+                APK {ANDROID_APK_VERSION}
+              </span>
+            </a>
             <Link
               to="/architecture"
               onPointerMove={trackSpotlight}
@@ -340,10 +359,9 @@ export function OverviewPage() {
 
             {/* 2 CornerMotif Device Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-5">
-              <Link
-                to="/caregiver"
+              <div
                 onPointerMove={trackSpotlight}
-                className="card-s is-interactive spotlight group relative flex flex-col justify-between overflow-hidden rounded-[24px] p-6 no-underline md:p-7"
+                className="card-s spotlight group relative flex flex-col justify-between overflow-hidden rounded-[24px] p-6 md:p-7"
               >
                 <CornerMotif variant={1} />
                 <div>
@@ -352,7 +370,7 @@ export function OverviewPage() {
                       <SmartphoneIcon size={22} />
                     </span>
                     <span className="chip-s chip-neutral !px-2.5 !py-1 text-[12px]">
-                      Android Bedside App
+                      Android Bedside App · {ANDROID_APK_VERSION}
                     </span>
                   </div>
 
@@ -364,13 +382,27 @@ export function OverviewPage() {
                   </p>
                 </div>
 
-                <div className="hairline-t mt-5 flex items-center justify-between pt-4 text-[14px] font-semibold text-[var(--indigo-800)] transition-colors group-hover:text-[var(--indigo-600)]">
-                  <span>Open Caregiver Yes/No Loop</span>
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--indigo-100)] text-[var(--indigo-700)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-[var(--indigo-800)]">
-                    <ArrowUpRightIcon size={15} />
-                  </span>
+                <div className="hairline-t mt-5 flex flex-wrap items-center justify-between gap-3 pt-4">
+                  <a
+                    href={ANDROID_APK_URL}
+                    download={ANDROID_APK_FILENAME}
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--indigo-800)] px-4 py-2 text-[13px] font-semibold text-white no-underline transition hover:opacity-90 dark:bg-[var(--indigo-600)] dark:text-[#0c0c0f]"
+                  >
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{lang === "mr" ? "अ‍ॅप डाउनलोड करा" : "Download App"}</span>
+                  </a>
+                  <Link
+                    to="/caregiver"
+                    className="inline-flex min-h-10 items-center gap-2 text-[13.5px] font-semibold text-[var(--indigo-800)] no-underline transition-colors hover:text-[var(--indigo-600)]"
+                  >
+                    <span>Open Caregiver Loop</span>
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--indigo-100)] text-[var(--indigo-700)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5 dark:text-[var(--indigo-800)]">
+                      <ArrowUpRightIcon size={15} />
+                    </span>
+                  </Link>
                 </div>
-              </Link>
+              </div>
 
               <Link
                 to="/slp-studio"

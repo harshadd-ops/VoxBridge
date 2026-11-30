@@ -1,7 +1,13 @@
 import React from "react";
 import { Button } from "@heroui/react";
+import { Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useVakyamThemeLang } from "@/i18n/vakyamStrings";
+import {
+  ANDROID_APK_FILENAME,
+  ANDROID_APK_URL,
+  ANDROID_APK_VERSION
+} from "@/lib/appRelease";
 import { IrisMark } from "@/components/brand/IrisMark";
 import { MoonIcon, SunIcon } from "@/components/ui/Icons";
 import { LanguageSwitch } from "@/components/layout/Navbar";
@@ -81,6 +87,21 @@ export const Footer: React.FC = () => {
                 <MoonIcon size={17} />
               )}
             </Button>
+          </div>
+          <div className="mt-5">
+            <a
+              href={ANDROID_APK_URL}
+              download={ANDROID_APK_FILENAME}
+              rel="noopener noreferrer"
+              className="btn-hero btn-hero-indigo inline-flex !min-h-11 items-center justify-center gap-2 !px-4 !text-[14px] no-underline"
+            >
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {lang === "mr"
+                  ? `अ‍ॅप डाउनलोड करा (${ANDROID_APK_VERSION})`
+                  : `Download App (${ANDROID_APK_VERSION})`}
+              </span>
+            </a>
           </div>
         </div>
       </div>

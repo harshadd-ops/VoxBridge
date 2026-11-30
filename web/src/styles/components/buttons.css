@@ -57,6 +57,15 @@
     box-shadow: inset 0 0 0 1px rgba(30, 32, 51, 0.14);
   }
 
+  .btn-hero-indigo {
+    color: #ffffff;
+    background: linear-gradient(to bottom, #4b5ee0, #3333cc);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -2px 0 rgba(18, 20, 60, 0.25),
+      0 12px 28px -12px rgba(51, 51, 204, 0.45);
+  }
+
   .dark .btn-hero-filled {
     color: #0c0c0f;
     background: linear-gradient(to bottom, #ffffff, #d8dcef);
@@ -66,6 +75,15 @@
     color: var(--ink);
     background: linear-gradient(to bottom, #1d1d23, #141418);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  .dark .btn-hero-indigo {
+    color: #0c0c0f;
+    background: linear-gradient(to bottom, #a5bbfc, #7d96ec);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -2px 0 rgba(20, 24, 60, 0.18),
+      0 12px 28px -12px rgba(143, 163, 242, 0.38);
   }
 
   /* Cursor-following spotlight (set --gx/--gy from JS) */

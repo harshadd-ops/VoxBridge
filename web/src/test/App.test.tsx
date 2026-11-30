@@ -122,6 +122,16 @@ describe("VoxBridge Multi-Page Vakyam UI Verification", () => {
     );
     expect(container.textContent).toContain("Vakyam × VoxBridge");
 
+    // Download App buttons (Hero, Launchpad Android card, Footer)
+    const downloadLinks = screen.getAllByRole("link", { name: /Download App/i });
+    expect(downloadLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of downloadLinks) {
+      expect(link).toHaveAttribute(
+        "href",
+        "https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk"
+      );
+    }
+
     // CardArc / PhoneMockup
     const phoneDevices = container.querySelectorAll('[data-device="android"]');
     expect(phoneDevices.length).toBeGreaterThanOrEqual(1);
