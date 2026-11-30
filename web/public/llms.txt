@@ -1,0 +1,34 @@
+# VoxBridge
+
+> **VoxBridge** is a Scene- & Gaze-Aware Speculative Hybrid AI Augmentative and Alternative Communication (AAC) & Speech-Language Pathology (SLP) Ecosystem (`#BuildHybridAI 2026`). It bridges a native **Android Eye-Gaze & Scene-Aware Pocket Communicator (`com.vakyam.app`, `minSdk 26`)** and a **Desktop Chrome 139+ SLP & Caregiver Workbench (`https://voxbridge-vakyam-2026.web.app`)** over **Cloud Firestore Offline Persistence** using the **Firebase AI Logic SDK** (`firebase-ai:18.2.0` + `firebase-ai-ondevice:16.0.0-beta08` on Android; `firebase/ai` `v13+` on Web).
+
+## Four-Mode Firebase AI Logic Hybrid Architecture (`F-01` .. `F-10`)
+
+- **`M-01 privacyVaultModel` (`InferenceMode.ONLY_ON_DEVICE`):** Runs Android AICore Gemini Nano 4 / Chrome 139+ `window.LanguageModel` + `ClinicalContextHelper.kt` (`resolveFacialTone()`, `detectUrgencyLevel()`) on front-camera (`LENS_FACING_FRONT`) eye-gaze & `GoogleFaceDetector.smilingProbability`. Mathematically **0 bytes** of raw camera frames, faces, or PII ever leave the device (`F-02`, HIPAA Safe Harbor & India DPDP Act 2023).
+- **`M-02 edgeReflexModel` (`InferenceMode.PREFER_ON_DEVICE`):** Runs local Gemini Nano 4 (`<140ms`, `118ms` p50, `$0.00` cost, `<=180` output tokens) for explicit rear-camera (`LENS_FACING_BACK`) single-`Bitmap` (`<=1024px`) `"Scene"` to 4-tile AAC reflex (`F-03`) and Chrome 139+'s **9,216-token** on-device `TherapyBoard` generator (`F-08`), with seamless fallback to `gemini-3.5-flash-lite` / `gemini-3.8-flash` when local hardware is unavailable.
+- **`M-03 multilingualResilientModel` (`InferenceMode.PREFER_IN_CLOUD`):** Routes culturally natural Hindi, Marathi, Tamil, Hinglish, and Spanish expansion to `gemini-3.8-flash` (overcoming Android AICore's English/Korean validation boundary) while degrading gracefully to local Gemini Nano 4 when offline (`F-06`).
+- **`M-04 groundedOracleModel` (`InferenceMode.ONLY_IN_CLOUD`):** Executes **Firebase Server Prompt Templates** (`templateGenerativeModel`) with **Google Maps Grounding** (`Tool.googleMaps()`, `F-05`) and **`gemini-3.8-flash-tts`** neural speech synthesis (`F-06`). Audio files are cached locally by SHA-256 hash (`AudioManager.playAudio(File)` on Android & IndexedDB on Web) so repeat phrases play offline in `<15ms` at `$0.00`.
+
+## Core Capabilities & SDK Architecture
+
+- **Stateless Single-Turn Rolling State Compactor (`F-04`):** Uses single-turn `model.generateContent()` with a compacted `<= 150-token` rolling JSON session state (`E-01 RoomSession` + `E-05 PersonalLexicon`) so on-device hybrid execution is never bypassed by unsupported multi-turn chat sessions.
+- **Cross-Platform Cloud Firestore Offline Sync (`F-07`):** Synchronizes `rooms/{roomCode}` (`^[A-Z0-9]{6}$`) across `utterances` (`E-02`), bidirectional `caregiverPrompts` <-> `YesNoController` (`E-03` via `MainActivity.handleRemoteCaregiverPrompt()`), `therapyBoards` -> `QuickChatManager` (`E-04`), `lexicon`/`typingTrials` (`E-05`), and `hybridTelemetry` (`E-06`).
+- **Live Hybrid Provenance & FinOps Telemetry HUD (`F-09`):** Surfaces `result.response.inferenceSource` (`ON_DEVICE` vs `IN_CLOUD`), latency (`ms`), `$0.00` edge cost, `0B PII` egress, and **86.2% on-device offload** (`$0.023 / ₹1.91 per user/month` AI COGS).
+- **Firebase App Check & Remote Config (`F-10`):** Build-variant split `AppCheckInstaller.kt` (`DebugAppCheckProviderFactory` in `src/debug` vs `PlayIntegrityAppCheckProviderFactory` in `src/release`), Web `ReCaptchaEnterpriseProvider` (`useLimitedUseAppCheckTokens: true`), and **Firebase Remote Config** (`gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gemini-3.8-flash-tts`, `confidence_escalation_tau = 0.78`).
+- **Automated Test Verification:** **42 Android JVM JUnit test suites (337 passing tests)** + `:app:assembleDebug` + `:app:assembleRelease` (`BUILD SUCCESSFUL`), and **3 Web Vitest suites (20 passing tests)** + `tsc --noEmit` + `vite build`.
+
+## Chrome 139+ Workbench Routes
+
+- [Overview & Clinical Launchpad](https://voxbridge-vakyam-2026.web.app/): Live Provenance HUD (`ON_DEVICE` vs `IN_CLOUD`), Simulated Offline/Online Replay Bar, and Clinical Onboarding Guide.
+- [Scene Lab (`F-01`, `F-03`, `F-05`, `F-06`)](https://voxbridge-vakyam-2026.web.app/scene-lab): Interactive 4-Mode Firebase AI Logic router with 4 multimodal sample scenes (*Pharmacy Counter*, *Transit Station*, *Hospital Triage*, *Family Dinner*), Google Maps Grounding, and `gemini-3.8-flash-tts` voice cache.
+- [Caregiver Live Loop (`F-07`, `E-03`)](https://voxbridge-vakyam-2026.web.app/caregiver): Bidirectional `Yes/No` gaze prompt dispatcher and real-time patient utterance stream synced via Cloud Firestore Offline Persistence.
+- [SLP Studio (`F-08`, `E-04`)](https://voxbridge-vakyam-2026.web.app/slp-studio): User-gesture `initializeDeviceModel(onProgress)` and Chrome 139+ 9,216-token on-device `TherapyBoard` generator pushing custom 8-tile boards straight to Android `QuickChatManager`.
+- [FinOps & Telemetry HUD (`F-09`, `F-10`, `E-06`)](https://voxbridge-vakyam-2026.web.app/telemetry): Real-time `inferenceSource` ledger, 86.2% local offload calculator, App Check attestation status, and Remote Config inspector.
+- [Split-Brain Hybrid Architecture (`F-01`..`F-10`)](https://voxbridge-vakyam-2026.web.app/architecture): Interactive eye-gaze keyboard demo, 4-mode routing diagram, and component-level `Vakyam` baseline vs. `VoxBridge` attribution table.
+
+## Documentation & Discovery Resources
+
+- [Full Technical Architecture Reference (`llms-full.txt`)](https://voxbridge-vakyam-2026.web.app/llms-full.txt): Complete system architecture, Firestore data models (`E-01`..`E-06`), and build/test specifications.
+- [Service & Capability Manifest (`/.well-known/agent.json`)](https://voxbridge-vakyam-2026.web.app/.well-known/agent.json): Machine-readable service metadata and route index.
+- [GitHub Repository (`harshadd-ops/VoxBridge`)](https://github.com/harshadd-ops/VoxBridge): Full source code, 55+ engineering docs, `MAP.md`, `CLAUDE.md`, `api/openapi.yaml`, and Apache-2.0 `LICENSE`.
+- [Android Release APK (`v0.1.0`)](https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk): Native Android 8.0+ (`minSdk 26`) Pocket Communicator APK.

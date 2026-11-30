@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "name": "VoxBridge",
+  "alternateName": "Vakyam VoxBridge",
+  "description": "Scene- & Gaze-Aware Speculative Hybrid AI AAC & Speech-Language Pathology (SLP) Ecosystem uniting Android AICore (Gemini Nano 4) and Desktop Chrome 139+ via 4-mode Firebase AI Logic and Cloud Firestore Offline Persistence.",
+  "url": "https://voxbridge-vakyam-2026.web.app",
+  "repository": "https://github.com/harshadd-ops/VoxBridge",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "documentation": {
+    "llmsTxt": "https://voxbridge-vakyam-2026.web.app/llms.txt",
+    "llmsFullTxt": "https://voxbridge-vakyam-2026.web.app/llms-full.txt",
+    "sitemap": "https://voxbridge-vakyam-2026.web.app/sitemap.xml",
+    "readme": "https://github.com/harshadd-ops/VoxBridge/blob/main/README.md",
+    "architectureMap": "https://github.com/harshadd-ops/VoxBridge/blob/main/MAP.md",
+    "openApiSpec": "https://github.com/harshadd-ops/VoxBridge/blob/main/api/openapi.yaml"
+  },
+  "platforms": [
+    {
+      "platform": "android",
+      "packageName": "com.vakyam.app",
+      "minSdk": 26,
+      "sdk": [
+        "com.google.firebase:firebase-bom:34.14.0",
+        "com.google.firebase:firebase-ai:18.2.0",
+        "com.google.firebase:firebase-ai-ondevice:16.0.0-beta08"
+      ],
+      "downloadUrl": "https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk"
+    },
+    {
+      "platform": "web",
+      "runtime": "Chrome 139+ Built-in AI (window.LanguageModel) with automatic Firebase AI Logic Cloud Fallback",
+      "sdk": [
+        "firebase/ai",
+        "firebase/firestore",
+        "firebase/app-check",
+        "firebase/remote-config"
+      ],
+      "liveUrl": "https://voxbridge-vakyam-2026.web.app"
+    }
+  ],
+  "hybridInferenceModes": [
+    {
+      "id": "M-01",
+      "name": "privacyVaultModel",
+      "inferenceMode": "ONLY_ON_DEVICE",
+      "localModel": "gemini-nano-4",
+      "cloudModel": null,
+      "piiEgressBytes": 0,
+      "purpose": "Front-camera eye-gaze dwell, smilingProbability facial tone, and clinical urgency extraction with 0 bytes cloud egress (F-02)."
+    },
+    {
+      "id": "M-02",
+      "name": "edgeReflexModel",
+      "inferenceMode": "PREFER_ON_DEVICE",
+      "localModel": "gemini-nano-4",
+      "cloudModel": "gemini-3.5-flash-lite / gemini-3.8-flash",
+      "p50LatencyMs": 118,
+      "purpose": "Sub-140ms rear-camera single-Bitmap Scene to 4-tile AAC reflex (F-03) and Chrome 139+ 9,216-token SLP TherapyBoard generator (F-08)."
+    },
+    {
+      "id": "M-03",
+      "name": "multilingualResilientModel",
+      "inferenceMode": "PREFER_IN_CLOUD",
+      "localModel": "gemini-nano-4",
+      "cloudModel": "gemini-3.8-flash",
+      "purpose": "Language-aware Hindi, Marathi, Tamil, Hinglish, and Spanish utterance expansion with offline local fallback (F-06)."
+    },
+    {
+      "id": "M-04",
+      "name": "groundedOracleModel",
+      "inferenceMode": "ONLY_IN_CLOUD",
+      "localModel": "SHA-256 AudioManager / IndexedDB Local Cache",
+      "cloudModel": "gemini-3.8-flash + Google Maps Grounding + gemini-3.8-flash-tts",
+      "purpose": "Server Prompt Templates with Google Maps Grounding (F-05) and expressive multilingual TTS cached locally for permanent offline replay (F-06)."
+    }
+  ],
+  "routes": [
+    { "path": "/", "name": "Overview & Clinical Launchpad" },
+    { "path": "/scene-lab", "name": "Scene Lab (4-Mode Router & Sample Scenes)" },
+    { "path": "/caregiver", "name": "Caregiver Live Yes/No Loop & Utterance Feed" },
+    { "path": "/slp-studio", "name": "SLP Studio (9,216-Token On-Device TherapyBoard Generator)" },
+    { "path": "/telemetry", "name": "Live Hybrid Provenance & FinOps Telemetry HUD" },
+    { "path": "/architecture", "name": "Split-Brain Hybrid Architecture & Attribution" }
+  ],
+  "verification": {
+    "androidUnitTests": "42 suites, 337 passing tests (:app:testDebugUnitTest)",
+    "androidBuilds": [":app:assembleDebug", ":app:assembleRelease"],
+    "webUnitTests": "3 suites, 20 passing tests (vitest run)",
+    "onDeviceOffloadPercent": 86.2,
+    "monthlyAiCogsUsdPerUser": 0.023
+  }
+}

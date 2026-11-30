@@ -1,0 +1,52 @@
+# Vakyam VoxBridge — Web Crawler & Indexing Directives
+# Canonical Host: https://voxbridge-vakyam-2026.web.app
+# Source Repository: https://github.com/harshadd-ops/VoxBridge (Apache-2.0)
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://voxbridge-vakyam-2026.web.app/sitemap.xml
+LLMs-Txt: https://voxbridge-vakyam-2026.web.app/llms.txt
+LLMs-Full-Txt: https://voxbridge-vakyam-2026.web.app/llms-full.txt

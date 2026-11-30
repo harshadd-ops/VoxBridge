@@ -6,14 +6,22 @@
     <title>Vakyam VoxBridge · Chrome 139+ SLP &amp; Caregiver Hybrid AI Workbench</title>
     <meta
       name="description"
-      content="Vakyam VoxBridge: Scene- &amp; Gaze-Aware Speculative Hybrid AAC &amp; Neuro-Rehab Ecosystem powered by Firebase AI Logic (Gemini Nano 4 On-Device + Gemini 3.8 Flash Cloud + Cloud Firestore Offline Persistence)."
+      content="Vakyam VoxBridge: Scene- &amp; Gaze-Aware Speculative Hybrid AAC &amp; Neuro-Rehab Ecosystem uniting Android AICore (Gemini Nano 4) and Chrome 139+ via 4-mode Firebase AI Logic, Google Maps Grounding, Gemini 3.8 Flash TTS, and Cloud Firestore Offline Persistence."
     />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#FCFCFC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0C0C0F" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
 
+    <!-- Canonical & Documentation Discovery Links -->
+    <link rel="canonical" href="https://voxbridge-vakyam-2026.web.app/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="VoxBridge Technical Overview (llms.txt)" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="VoxBridge Full Architecture Reference (llms-full.txt)" />
+    <link rel="alternate" type="application/json" href="/.well-known/agent.json" title="VoxBridge Service Discovery Manifest" />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://voxbridge-vakyam-2026.web.app/" />
     <meta property="og:site_name" content="Vakyam VoxBridge" />
     <meta
       property="og:title"
@@ -21,8 +29,9 @@
     />
     <meta
       property="og:description"
-      content="Scene- &amp; Gaze-Aware Speculative Hybrid AAC &amp; Neuro-Rehab Ecosystem in Marathi, Hindi, English, Spanish and Finnish — powered by on-device Gemini Nano 4 and Firebase AI Logic."
+      content="Scene- &amp; Gaze-Aware Speculative Hybrid AAC &amp; Neuro-Rehab Ecosystem in Marathi, Hindi, English, Tamil and Spanish — powered by 4-mode Firebase AI Logic (Gemini Nano 4 On-Device + Gemini 3.8 Flash Cloud + Cloud Firestore Offline Sync)."
     />
+    <meta property="og:image" content="https://voxbridge-vakyam-2026.web.app/icons/icon-512.png" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:locale:alternate" content="mr_IN" />
 
@@ -34,19 +43,82 @@
     />
     <meta
       name="twitter:description"
-      content="On-device Gemini Nano 4 + Firebase AI Logic hybrid AAC workbench for patients, caregivers, and SLPs."
+      content="On-device Gemini Nano 4 (<140ms, $0.00, 0B PII) + Firebase AI Logic hybrid AAC workbench for non-speaking patients, caregivers, and SLPs."
     />
+    <meta name="twitter:image" content="https://voxbridge-vakyam-2026.web.app/icons/icon-512.png" />
 
     <!-- Favicon & Manifest -->
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Schema.org SoftwareApplication Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "VoxBridge (Vakyam VoxBridge)",
+        "applicationCategory": "HealthApplication, AccessibilityApplication",
+        "operatingSystem": "Android 8.0+ (AICore Gemini Nano 4), Desktop Chrome 139+ (Built-in AI)",
+        "url": "https://voxbridge-vakyam-2026.web.app/",
+        "downloadUrl": "https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk",
+        "codeRepository": "https://github.com/harshadd-ops/VoxBridge",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "softwareVersion": "0.1.0",
+        "description": "Scene- and Gaze-Aware Speculative Hybrid AI AAC and Speech-Language Pathology (SLP) ecosystem built with 4-mode Firebase AI Logic (M-01 ONLY_ON_DEVICE, M-02 PREFER_ON_DEVICE, M-03 PREFER_IN_CLOUD, M-04 ONLY_IN_CLOUD with Google Maps Grounding and gemini-3.8-flash-tts) and Cloud Firestore Offline Persistence.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "F-01: 4-Mode Firebase AI Logic Hybrid Router (ONLY_ON_DEVICE, PREFER_ON_DEVICE, PREFER_IN_CLOUD, ONLY_IN_CLOUD)",
+          "F-02: Front-Camera Eye-Gaze Dwell & smilingProbability Affective Tone Vault (0 Bytes Raw PII Egress)",
+          "F-03: Explicit Rear-Camera Scene Single-Bitmap (<140ms) 4-Tile AAC Reflex",
+          "F-04: Stateless Single-Turn generateContent() with <=150-Token Rolling JSON State Compactor",
+          "F-05: Cloud Geospatial Enrichment via Google Maps Grounding & Server Prompt Templates",
+          "F-06: Multilingual Expressive Speech (gemini-3.8-flash-tts) with SHA-256 Local Offline Audio Cache",
+          "F-07: Cross-Platform Cloud Firestore Offline Persistence (rooms/{roomCode} across E-01..E-06)",
+          "F-08: Chrome 139+ SLP & Caregiver Workbench with 9,216-Token On-Device TherapyBoard Generator",
+          "F-09: Live Hybrid Provenance & FinOps HUD (result.response.inferenceSource, 86.2% Local Offload, $0.023/user/mo)",
+          "F-10: Firebase App Check (PlayIntegrity/Debug Split + ReCaptchaEnterprise Limited-Use Tokens) & Remote Config (gemini-3.8-flash)"
+        ]
+      }
+    </script>
+
     <!-- Prevent flash of wrong theme or language before React mounts -->
     <script src="/scripts/theme-init.js"></script>
   </head>
   <body class="min-h-screen antialiased">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 56rem; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6;">
+        <h1>Vakyam VoxBridge — Scene- &amp; Gaze-Aware Hybrid AI AAC &amp; SLP Workbench</h1>
+        <p>
+          <strong>VoxBridge</strong> bridges a native <strong>Android Eye-Gaze &amp; Scene-Aware Pocket Communicator (<code>com.vakyam.app</code>)</strong> and this <strong>Chrome 139+ SLP &amp; Caregiver Workbench</strong> over <strong>Cloud Firestore Offline Persistence</strong> using the <strong>Firebase AI Logic SDK</strong> (<code>firebase-ai:18.2.0</code>, <code>firebase-ai-ondevice:16.0.0-beta08</code>, and <code>firebase/ai</code>).
+        </p>
+        <h2>Four-Mode Firebase AI Logic Hybrid Router (F-01 .. F-10)</h2>
+        <ul>
+          <li><strong>M-01 <code>privacyVaultModel</code> (<code>ONLY_ON_DEVICE</code>):</strong> Front-camera eye-gaze dwell and <code>smilingProbability</code> facial tone extraction via local Gemini Nano 4 + <code>ClinicalContextHelper.kt</code> with <strong>0 bytes</strong> raw PII egress (F-02).</li>
+          <li><strong>M-02 <code>edgeReflexModel</code> (<code>PREFER_ON_DEVICE</code>):</strong> Explicit rear-camera <code>"Scene"</code> single-Bitmap (<code>&lt;=1024px</code>) capture generating 4 context-grounded AAC tiles in <code>&lt;140ms</code> (<code>118ms</code> p50) at <code>$0.00</code> cost (F-03) and Chrome 139+ <strong>9,216-token</strong> on-device SLP <code>TherapyBoard</code> authoring (F-08), with cloud fallback to <code>gemini-3.5-flash-lite</code> / <code>gemini-3.8-flash</code>.</li>
+          <li><strong>M-03 <code>multilingualResilientModel</code> (<code>PREFER_IN_CLOUD</code>):</strong> Culturally natural Hindi, Marathi, Tamil, Hinglish, and Spanish utterance expansion via <code>gemini-3.8-flash</code> with offline local Nano 4 fallback (F-06).</li>
+          <li><strong>M-04 <code>groundedOracleModel</code> (<code>ONLY_IN_CLOUD</code>):</strong> Firebase Server Prompt Templates with <strong>Google Maps Grounding</strong> (F-05) and <strong><code>gemini-3.8-flash-tts</code></strong> neural audio cached locally by SHA-256 hash for permanent <code>&lt;15ms</code> offline replay (F-06).</li>
+          <li><strong>Stateless Rolling Compactor (F-04):</strong> Uses single-turn <code>generateContent()</code> with a compacted <code>&lt;=150-token</code> JSON state so on-device inference is never bypassed.</li>
+          <li><strong>FinOps &amp; Verification Metrics (F-09, F-10):</strong> 86.2% on-device offload (<code>$0.023/user/mo</code> AI COGS), 42 Android JUnit suites (337 passing tests), 3 Web Vitest suites (20 passing tests), App Check PlayIntegrity/Debug split + ReCaptchaEnterprise limited-use tokens, and Remote Config dynamic model governance.</li>
+        </ul>
+        <h2>Workbench Routes &amp; Documentation Resources</h2>
+        <ul>
+          <li><a href="/">/ — Overview &amp; Simulated Offline/Online Replay Bar</a></li>
+          <li><a href="/scene-lab">/scene-lab — 4-Mode Router, 4 Multimodal Sample Scenes &amp; Maps Grounding</a></li>
+          <li><a href="/caregiver">/caregiver — Bidirectional Caregiver Yes/No Loop &amp; Live Utterance Stream</a></li>
+          <li><a href="/slp-studio">/slp-studio — Chrome 139+ 9,216-Token On-Device SLP TherapyBoard Generator</a></li>
+          <li><a href="/telemetry">/telemetry — Live Hybrid Provenance (inferenceSource) &amp; FinOps Telemetry HUD</a></li>
+          <li><a href="/architecture">/architecture — Split-Brain Hybrid Architecture &amp; Component Attribution</a></li>
+          <li><a href="/llms.txt">/llms.txt — Technical Summary</a> · <a href="/llms-full.txt">/llms-full.txt — Full Architecture Reference</a> · <a href="/.well-known/agent.json">/.well-known/agent.json — Service Manifest</a></li>
+          <li><a href="https://github.com/harshadd-ops/VoxBridge">GitHub Repository (harshadd-ops/VoxBridge · Apache-2.0)</a> · <a href="https://github.com/harshadd-ops/VoxBridge/releases/download/v0.1.0/VoxBridge-v0.1.0-android.apk">Download Android APK (v0.1.0)</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
