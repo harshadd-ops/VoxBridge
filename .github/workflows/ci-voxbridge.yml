@@ -100,17 +100,17 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 22
+      - name: Set up Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Install, Typecheck, Test & Build Web Workbench (if web/ initialized)
         run: |
           if [ -f web/package.json ]; then
             cd web
             npm ci
-            npm run test -- --run --if-present
+            npm run test --if-present
             npm run build
           else
             echo "web/ scaffold pending Phase C execution — skipping web build step."
@@ -125,10 +125,10 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 22
+      - name: Set up Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Build & Deploy to Firebase Hosting (when FIREBASE_SERVICE_ACCOUNT is configured)
         if: env.FIREBASE_SERVICE_ACCOUNT != ''
